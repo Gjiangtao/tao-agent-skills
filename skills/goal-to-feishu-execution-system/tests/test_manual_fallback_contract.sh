@@ -7,7 +7,7 @@ manual_template="$skill_dir/templates/manual-setup-guide.md"
 cli_reference="$skill_dir/references/lark-cli-contract.md"
 baseline="$skill_dir/tests/baseline.md"
 validator="$skill_dir/scripts/validate_manual_guide.py"
-instance_guide="$(cd "$skill_dir/../../.." && pwd)/topics/2026-004-goal-to-feishu-checkin-skill/evidence/douyin-90d-1000-followers/manual-setup-guide.md"
+instance_guide="$skill_dir/tests/fixtures/manual-setup-guide.md"
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
 
