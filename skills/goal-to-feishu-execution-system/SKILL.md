@@ -1,11 +1,11 @@
 ---
 name: goal-to-feishu-execution-system
-description: Use when Tao wants to turn a long-term goal or existing plan into a Feishu Base execution or check-in system, or inspect, repair, migrate, or verify its tables, views, Dashboard, formulas, workflows, reminders, or record links.
+description: Use when Tao wants to turn a long-term goal or existing plan into a Feishu Base execution or check-in system, or inspect, repair, migrate, or verify its tables, views, Dashboard, formulas, workflows, reminders, record links, or weekly reviews.
 ---
 
 # Goal to Feishu Execution System
 
-当前合同版本：`0.6.2`。
+当前合同版本：`0.7.0`。
 
 把长期目标推进为经过验收的计划和飞书执行系统。核心不是复制固定模板，而是保留目标澄清、计划收敛、本地 Markdown 交接、系统建模、写入和读回验收的决策链。
 
@@ -294,7 +294,25 @@ python3 .agents/skills/goal-to-feishu-execution-system/scripts/validate_manual_g
 
 一次跨目标跑通只证明一次复用，不宣称通用、保证坚持或保证目标结果。
 
-## 7. 停止条件
+## 7. 可选周度复盘自动化
+
+系统达到 `complete` 后，主动询问用户是否开启周度复盘；这是可选能力，**只有用户明确同意后才创建**。
+
+用户同意后：
+
+1. 优先读取 `goal-plan.md` 中已确认的复盘星期、时间和时区；缺失时再询问。
+2. 根据每周计划提出最低有效记录门槛并让用户确认，不使用固定条数套用所有目标。
+3. 使用 [`templates/weekly-review-automation.md`](templates/weekly-review-automation.md) 生成平台无关的任务说明，让当前宿主 Agent 使用**宿主 Agent 的原生能力**自然语言创建周期任务。
+4. 创建后核对**真实任务详情**中的任务名、频率、时间、时区、运行项目和启用状态；只有聊天回复“已创建”不算完成。
+5. 宿主明确不支持周期任务时报告能力缺口并停止，不默认改用外部调度器，也不默认让用户手工创建。
+
+周度任务只读上一完整复盘周期的计划、打卡和目标进度。数据不足时只说明缺少什么，不生成调整方案；数据充分时列出完成情况、有记录支持的卡点、下周建议和精确修改清单。
+
+用户回复“同意”只批准当前清单。清单只能包含下一周及以后尚未开始的任务，并写明目标任务、原值、新值和依据。执行前重新读回目标记录；原值变化时停止并重新提案。写入遵守原有 dry-run 和最小权限门禁，执行后再次读回。阶段目标、执行频率和核心指标需要单独提案和确认。
+
+**阶段出口：** 周度自动化未启用、已经用户明确取消，或已创建并读回真实任务详情；不得因该可选能力未启用而阻止系统保持 `complete`。
+
+## 8. 停止条件
 
 - 安装、登录、权限扩大或目标组织需要用户确认。
 - 目标、写入位置、schema 或通知对象不明确。

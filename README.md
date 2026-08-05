@@ -25,7 +25,7 @@ npx skills add Gjiangtao/tao-agent-skills \
 
 | Skill | 用途 | 当前版本 |
 | --- | --- | --- |
-| [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复或迁移已有系统 | `0.6.2` |
+| [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复、迁移或增加可选周度复盘 | `0.7.0` |
 
 ## goal-to-feishu-execution-system
 
@@ -36,6 +36,7 @@ npx skills add Gjiangtao/tao-agent-skills \
 - 检查或修复已有 Base 的字段、关系、公式和动态视图；
 - 使用 `lark-cli` 创建或更新 workflow；
 - 给提醒增加打开精确记录的按钮；
+- 创建每周只读复盘任务，并在用户批准后调整未来任务；
 - 区分 CLI 自动完成项、权限阻断和必须由用户完成的现实环境验收。
 
 核心原则是 **读回闭环**：
@@ -95,7 +96,7 @@ npx skills add Gjiangtao/tao-agent-skills \
 
 ```bash
 npx skills add \
-  https://github.com/Gjiangtao/tao-agent-skills/tree/goal-to-feishu-execution-system-v0.6.2/skills/goal-to-feishu-execution-system
+  https://github.com/Gjiangtao/tao-agent-skills/tree/goal-to-feishu-execution-system-v0.7.0/skills/goal-to-feishu-execution-system
 ```
 
 ## Compatibility

@@ -29,8 +29,8 @@ assert_count_at_least() {
   (( count >= minimum )) || fail "expected at least $minimum occurrences of $expected, found $count"
 }
 
-assert_contains 'description: Use when Tao wants to turn a long-term goal or existing plan into a Feishu Base execution or check-in system, or inspect, repair, migrate, or verify its tables, views, Dashboard, formulas, workflows, reminders, or record links.'
-assert_contains '当前合同版本：`0.6.2`'
+assert_contains 'description: Use when Tao wants to turn a long-term goal or existing plan into a Feishu Base execution or check-in system, or inspect, repair, migrate, or verify its tables, views, Dashboard, formulas, workflows, reminders, record links, or weekly reviews.'
+assert_contains '当前合同版本：`0.7.0`'
 assert_contains '**读回闭环**'
 assert_contains '## 状态机与阶段出口'
 assert_contains '| `blocked` |'
