@@ -1,58 +1,183 @@
 # Tao Agent Skills
 
-可安装、可验证、可复用的 Agent Skills。
+面向 AI Agent 的可安装工作流：从真实任务中提炼，经过行为测试，并按版本发布。
 
-这个仓库只发布 Skills，不包含真实项目、飞书 Base、录屏或内容素材。每个 Skill 都可以独立安装、测试和按固定版本复现。
+这个仓库收录 Tao 在实际工作中持续使用和验证的 Agent Skills。它们不是提示词合集，而是带有触发条件、执行门禁、失败处理、验收标准和配套测试的可复用工作流。
 
-## Skills
+## Quick start
 
-### goal-to-feishu-execution-system
-
-把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统。当前版本：`0.6.2`。
-
-## 安装单个 Skill
-
-项目级安装适合演示和项目复现：
+查看仓库中可安装的 Skills：
 
 ```bash
-repo_slug="$(gh repo view tao-agent-skills --json nameWithOwner --jq .nameWithOwner)"
-python install-skill-from-github.py \
-  --repo "$repo_slug" \
-  --path skills/goal-to-feishu-execution-system \
-  --dest .agents/skills
+npx skills add Gjiangtao/tao-agent-skills --list
 ```
 
-## 固定版本复现
-
-正式录屏和可复现运行使用不可变 tag：
+安装指定 Skill：
 
 ```bash
-repo_slug="$(gh repo view tao-agent-skills --json nameWithOwner --jq .nameWithOwner)"
-python install-skill-from-github.py \
-  --repo "$repo_slug" \
-  --path skills/goal-to-feishu-execution-system \
-  --ref goal-to-feishu-execution-system-v0.6.2 \
-  --dest .agents/skills
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill goal-to-feishu-execution-system
 ```
 
-## 兼容性
+安装后，直接用自然语言描述任务即可。Agent 会在匹配触发条件时读取对应 Skill。
 
-Skills 使用通用 Agent Skills 格式。Codex 是当前主要验证环境；其他兼容 Agent 可以尝试安装，但本仓库不把结构兼容宣称为完整运行验证。
+## Available skills
 
-## 测试
+| Skill | 用途 | 当前版本 |
+| --- | --- | --- |
+| [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复或迁移已有系统 | `0.6.2` |
 
-在仓库根目录运行：
+## goal-to-feishu-execution-system
+
+这个 Skill 适合以下任务：
+
+- 从一个长期目标开始，澄清约束并形成可执行计划；
+- 将计划建模为飞书多维表格、视图、Dashboard 和提醒；
+- 检查或修复已有 Base 的字段、关系、公式和动态视图；
+- 使用 `lark-cli` 创建或更新 workflow；
+- 给提醒增加打开精确记录的按钮；
+- 区分 CLI 自动完成项、权限阻断和必须由用户完成的现实环境验收。
+
+核心原则是 **读回闭环**：
+
+```text
+核验 → 确认 → 读现状 → 设计 → dry-run → 写入 → 读回 → 分类 → 交付
+```
+
+写入返回只能证明请求被接受；完成结论必须由同一目标的本次读回证据支持。
+
+### Usage examples
+
+```text
+用 goal-to-feishu-execution-system 帮我把三个月英语备考目标做成飞书执行系统。
+```
+
+```text
+检查这个飞书多维表格，修复 Dashboard、动态日期视图和提醒工作流。
+```
+
+```text
+提醒消息需要有一个按钮，点击后打开当天的打卡记录，由我手动编辑。
+```
+
+## Installation
+
+### Install to the current project
+
+默认安装到当前项目，适合项目复现和录屏演示：
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill goal-to-feishu-execution-system
+```
+
+### Install globally
+
+希望在多个项目中使用时，可以全局安装：
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill goal-to-feishu-execution-system \
+  --global
+```
+
+### Install for Codex
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill goal-to-feishu-execution-system \
+  --agent codex
+```
+
+### Install a pinned version
+
+正式录屏或需要复现相同行为时，安装固定 tag 下的 Skill 路径：
+
+```bash
+npx skills add \
+  https://github.com/Gjiangtao/tao-agent-skills/tree/goal-to-feishu-execution-system-v0.6.2/skills/goal-to-feishu-execution-system
+```
+
+## Compatibility
+
+Skills 遵循通用的 Agent Skills 目录格式。
+
+| Runtime | 状态 |
+| --- | --- |
+| Codex | 主要验证环境 |
+| Claude Code | 格式兼容，尚未完成独立行为验证 |
+| Gemini CLI | 格式兼容，尚未完成独立行为验证 |
+| Cursor / OpenCode 等 | 取决于各自的 Agent Skills 支持情况 |
+
+结构兼容不等于行为已经验证。请在非关键环境中检查 Skill 内容、脚本和权限，再用于真实数据或外部系统。
+
+## What makes these skills different
+
+- **真实任务驱动**：只沉淀重复出现、输入稳定、停止条件明确的工作流。
+- **自包含**：每个 Skill 的 reference、脚本、模板和测试都放在自己的目录中。
+- **行为测试**：针对 Agent 容易犯错的地方建立契约测试，而不只检查 Markdown 格式。
+- **证据优先**：外部写入必须通过 dry-run、执行和读回形成闭环。
+- **独立版本**：每个 Skill 使用自己的版本和 Git tag，不跟随仓库统一版本漂移。
+- **保留人工边界**：权限扩大、真实手机点击和其他现实环境验收不会被包装成自动完成。
+
+## Repository structure
+
+```text
+tao-agent-skills/
+├── skills/
+│   └── goal-to-feishu-execution-system/
+│       ├── SKILL.md
+│       ├── references/
+│       ├── scripts/
+│       ├── templates/
+│       └── tests/
+├── scripts/
+│   ├── test-all.sh
+│   └── validate-skill.sh
+└── .github/workflows/
+```
+
+## Testing
+
+克隆仓库后运行：
 
 ```bash
 ./scripts/test-all.sh
 ```
 
-每个 Skill 的测试、reference、脚本、模板和 fixture 都位于对应的 `skills/<skill-name>/` 目录内。
+测试覆盖：
+
+- Skill 结构和 frontmatter；
+- 外部项目路径与敏感信息扫描；
+- 目标澄清和计划交接合同；
+- Dashboard、动态视图和读回合同；
+- workflow、提醒和精确记录跳转；
+- 人工降级分类与状态机门禁。
+
+## Versioning
+
+每个 Skill 独立使用版本标签：
+
+```text
+<skill-name>-v<version>
+```
+
+已经发布的 tag 不会重写。行为发生变化时发布新的补丁、次要或主要版本。
+
+## Contributing
+
+新增或修改 Skill 前，请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。行为修改必须先建立失败测试，再完成实现和独立安装验证。
+
+## Security and privacy
+
+Skill 可能调用本地脚本或外部 CLI。安装第三方 Skill 前应先阅读 `SKILL.md` 和随附脚本，并确认所需权限。
+
+本仓库不接收真实 token、Base ID、记录 ID、组织信息、个人身份信息、录屏或业务项目证据。测试数据必须使用脱敏 fixture。
 
 ## English summary
 
-Installable, testable Agent Skills. Codex is the primary validation runtime. Install a skill from a fixed Git tag for reproducible demos and recordings.
+Tao Agent Skills is a collection of installable, versioned, and behavior-tested workflows for AI agents. The skills follow the Agent Skills directory format, with Codex as the primary validation runtime. Install individual skills with `npx skills add` and pin a Git tag when reproducibility matters.
 
-## 许可证
+## License
 
-MIT License.
+[MIT](LICENSE)
