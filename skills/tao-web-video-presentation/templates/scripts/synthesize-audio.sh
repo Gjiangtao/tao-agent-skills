@@ -17,7 +17,7 @@
 # Azure / etc.).
 #
 # Choosing a provider:
-#   PRESENTATION_TTS=<name>       env var  (default: minimax)
+#   PRESENTATION_TTS=<name>       env var  (local default: mimo)
 #   --provider=<name>             CLI flag (overrides env)
 #
 # Choosing a voice (provider decides what's valid):
@@ -26,6 +26,8 @@
 #
 # Other flags:
 #   --force                       re-synthesize even if mp3 exists
+#   --dry-run                     validate segments and output paths only
+#   --limit=<N>                   process only the first N segments
 #
 # Behavior:
 #   • Serial calls (TTS APIs commonly rate-limit parallel requests).
@@ -35,6 +37,7 @@
 #
 # Examples:
 #   npm run synthesize-audio
+#   npm run synthesize-audio -- --dry-run
 #   npm run synthesize-audio -- --force
 #   PRESENTATION_TTS=openai npm run synthesize-audio
 #   npm run synthesize-audio -- --provider=elevenlabs --voice=Rachel
@@ -47,13 +50,17 @@ SEGMENTS="$ROOT/audio-segments.json"
 OUT_DIR="$ROOT/public/audio"
 PROVIDERS_DIR="$SCRIPT_DIR/tts-providers"
 
-PROVIDER="${PRESENTATION_TTS:-minimax}"
+PROVIDER="${PRESENTATION_TTS:-mimo}"
 VOICE="${PRESENTATION_TTS_VOICE:-}"
 FORCE=false
+DRY_RUN=false
+LIMIT=""
 
 for arg in "$@"; do
   case "$arg" in
     --force)         FORCE=true ;;
+    --dry-run)       DRY_RUN=true ;;
+    --limit=*)       LIMIT="${arg#--limit=}" ;;
     --voice=*)       VOICE="${arg#--voice=}" ;;
     --provider=*)    PROVIDER="${arg#--provider=}" ;;
     -h|--help)
@@ -63,6 +70,11 @@ for arg in "$@"; do
     *) echo "✗ unknown arg: $arg" >&2; exit 1 ;;
   esac
 done
+
+if [[ -n "$LIMIT" && ! "$LIMIT" =~ ^[1-9][0-9]*$ ]]; then
+  echo "✗ --limit must be a positive integer" >&2
+  exit 1
+fi
 
 PROVIDER_FILE="$PROVIDERS_DIR/$PROVIDER.sh"
 
@@ -98,7 +110,7 @@ if ! declare -F tts_synthesize >/dev/null; then
   exit 1
 fi
 
-if declare -F tts_check >/dev/null; then
+if [[ "$DRY_RUN" != true ]] && declare -F tts_check >/dev/null; then
   if ! tts_check; then
     echo >&2
     if declare -F tts_install_help >/dev/null; then
@@ -110,6 +122,9 @@ fi
 
 # ── Main loop ─────────────────────────────────────────────────────────
 total=$(jq 'length' "$SEGMENTS")
+if [[ -n "$LIMIT" && "$LIMIT" -lt "$total" ]]; then
+  total="$LIMIT"
+fi
 i=0
 synthesized=0
 skipped=0
@@ -128,6 +143,11 @@ while IFS= read -r row; do
     continue
   fi
 
+  if [[ "$DRY_RUN" == true ]]; then
+    printf "[%3d/%d] %-20s dry-run (%d chars)\n" "$i" "$total" "$chapter/$step.mp3" "${#text}"
+    continue
+  fi
+
   mkdir -p "$(dirname "$out")"
   start=$(date +%s)
   if tts_synthesize "$text" "$out" "$VOICE"; then
@@ -138,8 +158,12 @@ while IFS= read -r row; do
     failed=$((failed + 1))
     printf "[%3d/%d] %-20s ✗ FAILED\n" "$i" "$total" "$chapter/$step.mp3" >&2
   fi
-done < <(jq -c '.[]' "$SEGMENTS")
+done < <(jq -c --argjson limit "${LIMIT:-$total}" '.[:$limit][]' "$SEGMENTS")
 
 echo
-echo "✓ done (provider=$PROVIDER) — synthesized $synthesized, skipped $skipped, failed $failed"
+if [[ "$DRY_RUN" == true ]]; then
+  echo "✓ dry-run complete (provider=$PROVIDER) — no network calls or audio writes"
+else
+  echo "✓ done (provider=$PROVIDER) — synthesized $synthesized, skipped $skipped, failed $failed"
+fi
 [[ $failed -eq 0 ]] || exit 2

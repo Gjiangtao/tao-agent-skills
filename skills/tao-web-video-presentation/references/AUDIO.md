@@ -10,11 +10,12 @@ Auto 模式会自动按 step 播放并自动推进——录屏可以一镜到底
 > 这个老问题。
 
 合成器是 **provider-agnostic** 的：runner 本身不绑定任何 TTS 后端，每个
-后端是 `scripts/tts-providers/<name>.sh` 一个文件。**内置 2 个 provider**：
+后端是 `scripts/tts-providers/<name>.sh` 一个文件。**内置 3 个 provider**：
 
 | Provider | 默认 | 何时用 |
 |---|---|---|
-| `minimax` | ✓ | 中文口播首选（用 `mmx-cli`，要 MiniMax API key） |
+| `mimo` | ✓ | 当前下游默认；使用小米 Mimo TTS，需要 `MIMO_API_KEY` 和 ffmpeg |
+| `minimax` | —— | 使用 `mmx-cli`，需要 MiniMax API key |
 | `openai`  | —— | 多数 agent 已有 `OPENAI_API_KEY`；curl-based、响应快 |
 
 换 / 加 provider 见
@@ -76,12 +77,26 @@ npm run extract-narrations
 ls scripts/tts-providers/    # 看本项目带了哪些
 ```
 
-- 用默认 `minimax` → 走 [2.A](#2a-用内置-minimax-合成)
-- 用内置 `openai` → 走 [2.B](#2b-用内置-openai-合成)
-- 想用别的 TTS / 自带 TTS → 走 [2.C](#2c-换-provider--加自定义-provider)
-- 一个都没装好 → 走 [2.D](#2d-退化路径)
+- 用默认 `mimo` → 走 [2.A](#2a-用内置-mimo-合成)
+- 用内置 `minimax` → 走 [2.B](#2b-用内置-minimax-合成)
+- 用内置 `openai` → 走 [2.C](#2c-用内置-openai-合成)
+- 想用别的 TTS / 自带 TTS → 走 [2.D](#2d-换-provider--加自定义-provider)
+- 一个都没装好 → 走 [2.E](#2e-退化路径)
 
-#### 2.A 用内置 minimax 合成
+#### 2.A 用内置 Mimo 合成
+
+```bash
+export MIMO_API_KEY=sk-...
+npm run synthesize-audio
+npm run synthesize-audio -- --dry-run
+npm run synthesize-audio -- --voice=白桦
+```
+
+Mimo 返回 wav，provider 使用 ffmpeg 转为 mp3。可选环境变量：
+`MIMO_API_BASE_URL`、`MIMO_TTS_MODEL`、`MIMO_TTS_VOICE` 和
+`MIMO_TTS_STYLE`。API key 只通过环境变量传入，不写入 Skill 或生成项目。
+
+#### 2.B 用内置 minimax 合成
 
 ```bash
 npm run synthesize-audio              # 增量：跳过已存在的 mp3
@@ -104,7 +119,7 @@ npm run synthesize-audio -- --voice=<voice-id>  # 指定音色
 合成串行（避免 rate limit），**自动跳过已存在文件**（断点续合，不烧
 重复 token）。
 
-#### 2.B 用内置 openai 合成
+#### 2.C 用内置 openai 合成
 
 ```bash
 export OPENAI_API_KEY=sk-...                   # 在 platform.openai.com 拿
@@ -125,7 +140,7 @@ OPENAI_TTS_MODEL=tts-1-hd PRESENTATION_TTS=openai \
 
 `tts_check` 会检查 curl / jq / `OPENAI_API_KEY` 三件套，缺哪个报哪个。
 
-#### 2.C 换 provider / 加自定义 provider
+#### 2.D 换 provider / 加自定义 provider
 
 内置之外的常见后端在 `scripts/tts-providers/README.md` 里有 5 段
 **可粘贴**代码片段（ElevenLabs / edge-tts / macOS `say` / Azure / Google
@@ -151,22 +166,26 @@ npm run synthesize-audio -- --provider=edge-tts
 抄 `openai.sh`（HTTP-based）或 `minimax.sh`（CLI-based）起手最快。
 详细规范在 `scripts/tts-providers/README.md`。
 
-#### 2.D 退化路径
+#### 2.E 退化路径
 
-如果两个内置 provider 都没就绪（没装 mmx 也没有 OpenAI key）告诉用户：
+如果三个内置 provider 都没就绪，告诉用户：
 
 ```
 我可以：
 
-  1. 用内置 openai provider（如果你已有 OpenAI key）
+  1. 用默认 Mimo provider（如果你已有 Mimo key）
+     export MIMO_API_KEY=sk-...
+     npm run synthesize-audio
+
+  2. 用内置 openai provider（如果你已有 OpenAI key）
      export OPENAI_API_KEY=sk-...
      PRESENTATION_TTS=openai npm run synthesize-audio
 
-  2. 帮你装 MiniMax CLI（默认 provider，中文音色更稳）
+  3. 帮你装 MiniMax CLI
      npm install -g mmx-cli && mmx auth login --api-key sk-xxxxx
      API key 在 https://platform.minimaxi.com 获取
 
-  3. 换其它 provider
+  4. 换其它 provider
      scripts/tts-providers/README.md 里有 5 种现成代码片段：
        • ElevenLabs  (要 ELEVENLABS_API_KEY，英文音色最佳)
        • edge-tts    (免费 / 无 key / pip install edge-tts)
@@ -176,7 +195,7 @@ npm run synthesize-audio -- --provider=edge-tts
      复制一段保存成 tts-providers/<name>.sh，
      再 PRESENTATION_TTS=<name> npm run synthesize-audio
 
-  4. 暂时跳过
+  5. 暂时跳过
      稿子和 narrations 都在，你自己用任意 TTS 录制即可——文件
      按 audio-segments.json 的 audio 字段命名就行。
 ```

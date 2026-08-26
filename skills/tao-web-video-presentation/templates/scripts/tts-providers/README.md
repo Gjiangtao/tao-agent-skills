@@ -13,8 +13,11 @@
 ## 怎么用
 
 ```bash
-# 默认（minimax）
+# 默认（mimo）
 npm run synthesize-audio
+
+# 只校验 segments 和输出路径，不检查 key、不调用 API
+npm run synthesize-audio -- --dry-run
 
 # 换 provider
 PRESENTATION_TTS=openai npm run synthesize-audio
@@ -36,10 +39,11 @@ npm run synthesize-audio -- --force
 
 | 文件 | 后端 | 鉴权 | 备注 |
 |---|---|---|---|
-| `minimax.sh` | MiniMax `mmx` CLI | `mmx auth login --api-key` | **默认**；中文口播质量稳 |
+| `mimo.sh` / `mimo.mjs` | 小米 Mimo TTS API | `MIMO_API_KEY` | **下游默认**；wav 经 ffmpeg 转 mp3 |
+| `minimax.sh` | MiniMax `mmx` CLI | `mmx auth login --api-key` | 可选；中文口播质量稳 |
 | `openai.sh` | OpenAI Audio Speech API | `OPENAI_API_KEY` env var | curl-based；多数 agent 已有 key |
 
-只内置这两个 —— 我们不替你做更多技术选型。其它后端的代码片段在下面，
+只内置这三个。其它后端的代码片段在下面，
 复制到 `tts-providers/<name>.sh` 即可启用。
 
 ---
@@ -90,6 +94,18 @@ npm run synthesize-audio -- --force
 > 大多数云 TTS 的 API key 通过环境变量传入（例如 `OPENAI_API_KEY`、
 > `ELEVENLABS_API_KEY`）。把 `export` 加到你的 shell rc，或在
 > 同目录放一个 git-ignored 的 `.env` 文件并 `set -a; source .env; set +a`。
+
+### 小米 Mimo TTS
+
+**已内置并作为下游默认 provider**。使用前设置：
+
+```bash
+export MIMO_API_KEY=sk-...
+npm run synthesize-audio
+```
+
+需要 Node.js 与 ffmpeg。可用 `--dry-run` 先检查 segments、provider 和输出路径；
+该模式不会检查 key、调用网络或写入音频文件。
 
 ### OpenAI TTS
 

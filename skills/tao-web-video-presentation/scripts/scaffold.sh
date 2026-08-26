@@ -157,8 +157,11 @@ chmod +x scripts/synthesize-audio.sh
 
 mkdir -p scripts/tts-providers
 cp "$TEMPLATES/scripts/tts-providers/README.md"   scripts/tts-providers/README.md
+cp "$TEMPLATES/scripts/tts-providers/mimo.sh"     scripts/tts-providers/mimo.sh
+cp "$TEMPLATES/scripts/tts-providers/mimo.mjs"    scripts/tts-providers/mimo.mjs
 cp "$TEMPLATES/scripts/tts-providers/minimax.sh"  scripts/tts-providers/minimax.sh
 cp "$TEMPLATES/scripts/tts-providers/openai.sh"   scripts/tts-providers/openai.sh
+chmod +x scripts/tts-providers/mimo.sh scripts/tts-providers/mimo.mjs
 
 # Wire the audio scripts into npm so contributors don't have to remember
 # the exact command. Uses node to merge into the existing package.json.
@@ -218,9 +221,10 @@ cat <<EOF
 音频合成（可选，录制前做）：
 
   npm run extract-narrations    # 扫所有章节 narrations.ts → audio-segments.json
-  npm run synthesize-audio      # 默认 minimax provider 合成 → public/audio/<id>/<step>.mp3
+  npm run synthesize-audio      # 默认 Mimo provider 合成 → public/audio/<id>/<step>.mp3
                                 # 换 provider：PRESENTATION_TTS=<name> npm run synthesize-audio
-                                # 自定义 / 没装 mmx 见 scripts/tts-providers/README.md
+                                # 先检查但不调用 API：npm run synthesize-audio -- --dry-run
+                                # 自定义 provider 见 scripts/tts-providers/README.md
 
 写章节时必读（单一入口，路径在 SKILL 仓库内）：
 

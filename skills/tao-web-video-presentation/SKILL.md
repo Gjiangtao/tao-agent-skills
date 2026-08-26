@@ -66,9 +66,11 @@ my-video/
     ├── scripts/
     │   ├── extract-narrations.ts   # 扫所有 narrations.ts → audio-segments.json
     │   ├── synthesize-audio.sh     # provider-agnostic runner（循环 segments）
-    │   └── tts-providers/          # 每 provider 一个 .sh（内置 2 个）
+    │   └── tts-providers/          # 每 provider 一个 .sh（内置 3 个）
     │       ├── README.md           # 三函数契约 + 5 段现成代码片段（11labs / edge-tts / say / azure / gcloud）
-    │       ├── minimax.sh          # 默认 provider，用 mmx-cli
+    │       ├── mimo.sh             # 下游默认 provider，用小米 Mimo TTS
+    │       ├── mimo.mjs            # Mimo HTTP 与 wav → mp3 转换
+    │       ├── minimax.sh          # 可选 provider，用 mmx-cli
     │       └── openai.sh           # 内置 OpenAI TTS（curl + OPENAI_API_KEY）
     ├── audio-segments.json         # extract 产出（合成前 review）
     └── public/audio/<id>/<N>.mp3   # 可选：合成的音频
@@ -364,8 +366,9 @@ Phase 2 结束后必须停下来，问用户：
   ✓ 合成 → 扫所有章节的 narrations.ts 出 audio-segments.json，
            调 TTS provider 合成每步一个 mp3 到 public/audio/。
            合成完后用 ?auto=1 模式可以一镜到底录屏（音视频天然同步）。
-           内置两个 provider：
-             • minimax (mmx-cli)    —— 默认，中文音色稳
+           内置三个 provider：
+             • mimo    (HTTP)       —— 默认，MIMO_API_KEY + ffmpeg
+             • minimax (mmx-cli)    —— 可选，中文音色稳
              • openai  (OPENAI_API_KEY) —— curl-based，多数已有 key
            其它后端 (ElevenLabs / edge-tts 免费 / macOS say 离线 /
            Azure / Google) 见 scripts/tts-providers/README.md 的现成片段。
@@ -384,7 +387,8 @@ Phase 2 结束后必须停下来，问用户：
 cd presentation
 npm run extract-narrations   # 扫所有 narrations.ts → audio-segments.json
 # 让用户扫一眼 audio-segments.json 确认文本对
-npm run synthesize-audio                       # 默认 minimax provider，增量
+npm run synthesize-audio                       # 默认 Mimo provider，增量
+npm run synthesize-audio -- --dry-run          # 校验切分和路径，不调用 API
 # 或用内置 openai (要 OPENAI_API_KEY):
 PRESENTATION_TTS=openai npm run synthesize-audio
 # 或自定义：写一个 scripts/tts-providers/<name>.sh，见该目录的 README.md
@@ -447,8 +451,8 @@ Part 8「常见反馈速查」。**关键**：先定位是哪一层（节奏 / �
 | [`references/CHAPTER-CRAFT.md`](references/CHAPTER-CRAFT.md) | **Phase 2.4 每章单一必读入口** | Part 0 十条原则 / Part 1 开工 5 问 / Part 2 关系→动作决策树 / Part 3 视觉工具箱 / Part 4 时长 / Part 5 反 AI 味反模式 / Part 6 代码硬规则 / Part 7 完工自检 / Part 8 反馈速查 |
 | [`references/EXAMPLES/`](references/EXAMPLES/) | **可选** —— 看结构 | 章节结构示意（hook / list-reveal / case-tech-review）；**不是抄袭模板** |
 | [`references/THEMES.md`](references/THEMES.md) | 选 / 造 / 切主题时 | 完整 token 契约 + 内置主题清单 + 创作流程 |
-| [`references/AUDIO.md`](references/AUDIO.md) | Phase 3 才读 | provider-agnostic 音频合成流程、内置 minimax 用法、换 provider 路径、故障排查 |
-| [`templates/scripts/tts-providers/README.md`](templates/scripts/tts-providers/README.md) | 换 / 加 TTS provider 时 | 三函数契约 + 内置 2 个 (minimax / openai) + 5 种现成代码片段（ElevenLabs / edge-tts / macOS say / Azure / Google） |
+| [`references/AUDIO.md`](references/AUDIO.md) | Phase 3 才读 | provider-agnostic 音频合成流程、内置 Mimo / minimax / openai 用法、换 provider 路径、故障排查 |
+| [`templates/scripts/tts-providers/README.md`](templates/scripts/tts-providers/README.md) | 换 / 加 TTS provider 时 | 三函数契约 + 内置 3 个 (mimo / minimax / openai) + 5 种现成代码片段（ElevenLabs / edge-tts / macOS say / Azure / Google） |
 | [`references/RECORDING.md`](references/RECORDING.md) | Phase 4 才读 | 录屏工具 + 后期合成 |
 | [`themes/`](themes) | Checkpoint Plan / Phase 1.2 时翻 | 内置主题（每个含 `theme.json` + `tokens.css`） |
 | [`scripts/scaffold.sh`](scripts/scaffold.sh) | Phase 2.1 跑一次 | 一键项目脚手架 |
