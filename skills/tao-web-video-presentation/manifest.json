@@ -1,0 +1,21 @@
+{
+  "name": "tao-web-video-presentation",
+  "version": "0.1.0",
+  "category": "Web Video / Presentation",
+  "description": "Turn scripts, articles, lessons, product demos, and talks into click-driven 16:9 web presentations that can be screen-recorded as cinematic videos. Ships a Vite + React + TypeScript scaffold, a (chapter, step) cursor model, hard collaboration checkpoints, and a theme-token architecture.",
+  "homepage": "https://github.com/Gjiangtao/tao-agent-skills/tree/main/skills/tao-web-video-presentation",
+  "upstream": {
+    "name": "web-video-presentation",
+    "version": "1.2.2",
+    "commit": "78b4d081493e2a4a1c199d074f63e57814ed7e30",
+    "url": "https://github.com/ConardLi/garden-skills/tree/78b4d081493e2a4a1c199d074f63e57814ed7e30/skills/web-video-presentation"
+  },
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
