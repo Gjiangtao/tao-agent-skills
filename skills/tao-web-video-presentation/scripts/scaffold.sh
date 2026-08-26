@@ -65,6 +65,15 @@ for arg in "$@"; do
 done
 
 TARGET="${TARGET:-presentation}"
+TARGET_PARENT_INPUT="$(dirname "$TARGET")"
+TARGET_NAME="$(basename "$TARGET")"
+if [[ -z "$TARGET_NAME" || "$TARGET_NAME" == "." || "$TARGET_NAME" == "/" ]]; then
+  echo "✗ 目标目录必须包含有效的项目目录名。" >&2
+  exit 1
+fi
+mkdir -p "$TARGET_PARENT_INPUT"
+TARGET_PARENT="$(cd "$TARGET_PARENT_INPUT" && pwd)"
+TARGET="$TARGET_PARENT/$TARGET_NAME"
 THEME_DIR="$THEMES_DIR/$THEME"
 THEME_TOKENS="$THEME_DIR/tokens.css"
 
@@ -90,7 +99,10 @@ fi
 
 echo "▸ 在 $TARGET 创建 Vite + React + TS 项目"
 echo "▸ 使用主题：$THEME"
-npm create vite@latest "$TARGET" -- --template react-ts >/dev/null
+(
+  cd "$TARGET_PARENT"
+  npm create vite@latest "$TARGET_NAME" -- --template react-ts >/dev/null
+)
 
 cd "$TARGET"
 echo "▸ 安装依赖（可能要等一会）..."
@@ -112,7 +124,7 @@ rmdir src/assets 2>/dev/null || true
 
 # 把脚手架文件拷到项目根
 mkdir -p \
-  src/styles src/hooks src/components src/registry \
+  src/styles src/hooks src/components src/presenter src/registry \
   src/chapters/01-example \
   public scripts
 
@@ -132,6 +144,7 @@ cp "$TEMPLATES/src/hooks/useStageScale.ts"   src/hooks/useStageScale.ts
 cp "$TEMPLATES/src/hooks/useStepper.ts"      src/hooks/useStepper.ts
 cp "$TEMPLATES/src/hooks/useAudioPlayer.ts"  src/hooks/useAudioPlayer.ts
 cp "$TEMPLATES/src/hooks/useAutoMode.ts"     src/hooks/useAutoMode.ts
+cp "$TEMPLATES/src/hooks/usePresenterSync.ts" src/hooks/usePresenterSync.ts
 
 cp "$TEMPLATES/src/components/Stage.tsx"          src/components/Stage.tsx
 cp "$TEMPLATES/src/components/MaskReveal.tsx"     src/components/MaskReveal.tsx
@@ -141,6 +154,12 @@ cp "$TEMPLATES/src/components/AutoStartGate.tsx"  src/components/AutoStartGate.t
 cp "$TEMPLATES/src/components/AutoStartGate.css"  src/components/AutoStartGate.css
 cp "$TEMPLATES/src/components/AutoToggle.tsx"     src/components/AutoToggle.tsx
 cp "$TEMPLATES/src/components/AutoToggle.css"     src/components/AutoToggle.css
+cp "$TEMPLATES/src/components/PresenterWindow.tsx" src/components/PresenterWindow.tsx
+cp "$TEMPLATES/src/components/PresenterWindow.css" src/components/PresenterWindow.css
+cp "$TEMPLATES/src/components/PreviewStage.tsx"    src/components/PreviewStage.tsx
+
+cp "$TEMPLATES/src/presenter/pageModel.ts" src/presenter/pageModel.ts
+cp "$TEMPLATES/src/presenter/protocol.ts"  src/presenter/protocol.ts
 
 cp "$TEMPLATES/src/registry/types.ts"    src/registry/types.ts
 cp "$TEMPLATES/src/registry/chapters.ts" src/registry/chapters.ts
@@ -153,6 +172,9 @@ cp "$TEMPLATES/src/chapters/01-example/narrations.ts"   src/chapters/01-example/
 # pluggable TTS providers under tts-providers/).
 cp "$TEMPLATES/scripts/extract-narrations.ts"  scripts/extract-narrations.ts
 cp "$TEMPLATES/scripts/synthesize-audio.sh"    scripts/synthesize-audio.sh
+cp "$TEMPLATES/scripts/validate-presenter-model.ts"    scripts/validate-presenter-model.ts
+cp "$TEMPLATES/scripts/validate-presenter-protocol.ts" scripts/validate-presenter-protocol.ts
+cp "$TEMPLATES/scripts/validate-presenter-ui.mjs"      scripts/validate-presenter-ui.mjs
 chmod +x scripts/synthesize-audio.sh
 
 mkdir -p scripts/tts-providers
@@ -171,6 +193,10 @@ const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 p.scripts = Object.assign({}, p.scripts, {
   "extract-narrations": "tsx scripts/extract-narrations.ts",
   "synthesize-audio":   "bash scripts/synthesize-audio.sh",
+  "validate:presenter-model": "tsx scripts/validate-presenter-model.ts",
+  "validate:presenter-protocol": "tsx scripts/validate-presenter-protocol.ts",
+  "validate:presenter-ui": "node scripts/validate-presenter-ui.mjs",
+  "validate:presenter": "npm run validate:presenter-model && npm run validate:presenter-protocol && npm run validate:presenter-ui",
 });
 fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
 '
@@ -201,6 +227,7 @@ cat <<EOF
 然后：
 
   • 点舞台任意位置推进全局 step 计数器。
+  • 按 S 打开演讲者窗口；演讲者窗口控制观众窗口，录屏只录观众窗口。
   • 鼠标移到底部边缘可显出进度条；鼠标移到右上角可显出播放模式切换。
   • 把 src/chapters/01-example/ 替换成你自己的章节
     （流程见 SKILL.md "Phase 2.4 实现单章" —— 每章一次到位完整版本，

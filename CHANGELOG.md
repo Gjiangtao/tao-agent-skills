@@ -1,5 +1,14 @@
 # Changelog
 
+## tao-web-video-presentation
+
+### v0.1.0 - 2026-08-26
+
+- 基于上游 `web-video-presentation` v1.2.2 建立可追溯的独立下游版本。
+- 增加独立演讲者窗口、当前页与下一页预览、口播备注、计时和观众窗口控制。
+- 增加小米 Mimo TTS provider，并保留 MiniMax 与 OpenAI provider。
+- 增加无网络 dry-run、演讲者合同测试和绝对路径脚手架回归测试。
+
 ## goal-to-feishu-execution-system
 
 ### v0.7.0 - 2026-08-05

@@ -41,6 +41,18 @@ The skill is primarily a **methodology and collaboration workflow**. The scaffol
 - **Pluggable TTS** — provider-agnostic audio runner ships **three built-in providers** (Xiaomi Mimo as the downstream default, MiniMax `mmx-cli`, and OpenAI TTS via curl); swap to ElevenLabs / edge-tts / Azure / Google Cloud / macOS `say` / any self-hosted TTS by dropping a single shell file into `tts-providers/`.
 - **Hard checkpoints** — the agent pauses after script/theme alignment, after outline approval, and before optional audio synthesis.
 
+## Downstream Additions
+
+- **Presenter mode** — press `S` to open a separate control window with current
+  and next previews, narration notes, elapsed time, and audience navigation.
+- **Clean audience recording** — record only the audience window; presenter notes
+  never enter the 16:9 capture.
+- **Xiaomi Mimo TTS** — available as the downstream default while the upstream
+  MiniMax and OpenAI providers remain selectable.
+
+Planned, not yet implemented: post-recording semantic timing that uses a confirmed
+SRT timeline to refine animation cue points.
+
 ---
 
 ## Workflow
@@ -129,7 +141,7 @@ The generated `presentation/` project is a normal Vite + React + TypeScript app.
 
 The skill ships **23 themes**, each with its own design DNA — not a simple color swap. Browse the gallery below by canvas tone, pick one that fits the topic, or use any tile as a starting point for a derived theme. Click any preview to open the full-size 1920×1080 frame.
 
-> Frames are real 16:9 stages rendered by the live demo gallery at [`demo/web-video-presentation-demo`](../../demo/web-video-presentation-demo/).
+> Frames are real 16:9 stages rendered by the upstream [`demo/web-video-presentation-demo`](https://github.com/ConardLi/garden-skills/tree/78b4d081493e2a4a1c199d074f63e57814ed7e30/demo/web-video-presentation-demo/).
 
 ### Dark · 8 themes
 
@@ -317,11 +329,9 @@ The skill ships **23 themes**, each with its own design DNA — not a simple col
 
 ## Reference Map
 
-- [PRINCIPLES.md](./references/PRINCIPLES.md) — core rules for video-like web presentations
 - [CHAPTER-CRAFT.md](./references/CHAPTER-CRAFT.md) — chapter implementation rules and visual checklist
 - [OUTLINE-FORMAT.md](./references/OUTLINE-FORMAT.md) — required outline structure
 - [SCRIPT-STYLE.md](./references/SCRIPT-STYLE.md) — article-to-narration rewrite guidance
-- [PATTERNS.md](./references/PATTERNS.md) — optional visual primitive recipes
 - [AUDIO.md](./references/AUDIO.md) — optional narration synthesis workflow (provider-agnostic)
 - [tts-providers/README.md](./templates/scripts/tts-providers/README.md) — TTS provider contract + 3 built-ins (mimo / minimax / openai) + ready-to-paste snippets for ElevenLabs / edge-tts / Azure / Google Cloud / macOS say
 - [RECORDING.md](./references/RECORDING.md) — screen recording and post-production notes

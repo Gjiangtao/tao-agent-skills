@@ -26,6 +26,28 @@ npx skills add Gjiangtao/tao-agent-skills \
 | Skill | 用途 | 当前版本 |
 | --- | --- | --- |
 | [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复、迁移或增加可选周度复盘 | `0.7.0` |
+| [`tao-web-video-presentation`](skills/tao-web-video-presentation) | 把文章或口播稿制作成可录屏的 16:9 网页演示；提供独立演讲者窗口、口播备注、当前页与下一页预览，以及可插拔 TTS | `0.1.0` |
+
+## tao-web-video-presentation
+
+这个 Skill 适合把文章、口播稿、教程或产品演示制作成点击驱动的网页视频舞台：
+
+- 使用固定 16:9 舞台和全局 step 游标组织画面；
+- 通过章节 checkpoint 逐步完成脚本、outline、主题和视觉开发；
+- 按 `S` 打开独立演讲者窗口，查看当前页、下一页、口播备注和计时；
+- 只录制干净的观众窗口；
+- 可选使用 Mimo、MiniMax 或 OpenAI 合成逐 step 口播音频。
+
+安装：
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill tao-web-video-presentation
+```
+
+它基于 `ConardLi/garden-skills` 的 `web-video-presentation` v1.2.2 开发，
+属于独立维护的下游版本，并非上游项目的官方续作。具体来源、基准提交和许可
+见 [`UPSTREAM.md`](skills/tao-web-video-presentation/UPSTREAM.md)。
 
 ## goal-to-feishu-execution-system
 
@@ -126,7 +148,8 @@ Skills 遵循通用的 Agent Skills 目录格式。
 ```text
 tao-agent-skills/
 ├── skills/
-│   └── goal-to-feishu-execution-system/
+│   ├── goal-to-feishu-execution-system/
+│   └── tao-web-video-presentation/
 │       ├── SKILL.md
 │       ├── references/
 │       ├── scripts/
@@ -154,6 +177,8 @@ tao-agent-skills/
 - Dashboard、动态视图和读回合同；
 - workflow、提醒和精确记录跳转；
 - 人工降级分类与状态机门禁。
+- Mimo provider 的无网络 dry-run；
+- 演讲者模型、通信协议、UI 接线和绝对路径脚手架烟测。
 
 ## Versioning
 

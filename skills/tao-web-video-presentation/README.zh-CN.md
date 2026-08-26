@@ -7,7 +7,7 @@
 v1.2.2 的独立维护下游版本，并非上游项目的官方续作。来源、基准提交和许可信息见
 [`UPSTREAM.md`](./UPSTREAM.md)。
 
-[English](./README.md) · [返回集合首页](../../README.zh-CN.md)
+[English](./README.md) · [返回集合首页](../../README.md)
 
 ![Web Video Presentation Skill](https://cdn.jsdelivr.net/gh/ConardLi/assets@main/imgs/web-video-presentation-skill.webp)
 
@@ -40,6 +40,14 @@ v1.2.2 的独立维护下游版本，并非上游项目的官方续作。来源�
 - **主题 token**：视觉属性通过语义 token 驱动，换主题不只是换颜色。
 - **可插拔 TTS**：provider-agnostic 音频 runner，**内置 3 个 provider**（下游默认的小米 Mimo、MiniMax `mmx-cli`、OpenAI TTS）；往 `tts-providers/` 丢一个 `.sh` 就能换成 ElevenLabs / edge-tts / Azure / Google Cloud / macOS `say` / 任何自部署 TTS。
 - **硬 checkpoint**：稿子/主题、outline、音频合成前都必须停下来与用户确认。
+
+## 下游新增能力
+
+- **演讲者模式**：按 `S` 打开独立控制窗口，查看当前页、下一页、口播备注和计时，并控制观众窗口。
+- **干净录屏**：只录制观众窗口，演讲者备注不会进入 16:9 画面。
+- **小米 Mimo TTS**：作为下游默认 provider，同时保留上游 MiniMax 和 OpenAI provider。
+
+计划中、尚未实现：根据录制完成后的正式 SRT 对动画关键点进行语义校时。
 
 ---
 
@@ -129,7 +137,7 @@ bash skills/web-video-presentation/scripts/scaffold.sh --list-themes
 
 Skill 内置 **23 套**主题，每套都有独立的设计 DNA —— 不是简单换色版。下面按底色分两组浏览，挑一套接近目标气质的，或者把任意一格当作派生新主题的起点。点击任意预览图可放大查看 1920×1080 原帧。
 
-> 所有截图都是真实的 16:9 舞台，来自 [`demo/web-video-presentation-demo`](../../demo/web-video-presentation-demo/) 现场画廊。
+> 所有截图都是真实的 16:9 舞台，来自上游 [`demo/web-video-presentation-demo`](https://github.com/ConardLi/garden-skills/tree/78b4d081493e2a4a1c199d074f63e57814ed7e30/demo/web-video-presentation-demo/) 现场画廊。
 
 ### 深色 · 8 套
 
@@ -317,11 +325,9 @@ Skill 内置 **23 套**主题，每套都有独立的设计 DNA —— 不是简
 
 ## Reference Map
 
-- [PRINCIPLES.md](./references/PRINCIPLES.md)：视频感网页演示的核心原则
 - [CHAPTER-CRAFT.md](./references/CHAPTER-CRAFT.md)：章节实现规则与视觉 checklist
 - [OUTLINE-FORMAT.md](./references/OUTLINE-FORMAT.md)：outline 必须遵循的结构
 - [SCRIPT-STYLE.md](./references/SCRIPT-STYLE.md)：文章转口播稿规则
-- [PATTERNS.md](./references/PATTERNS.md)：可选视觉 primitive 配方
 - [AUDIO.md](./references/AUDIO.md)：可选口播音频合成流程（provider-agnostic）
 - [tts-providers/README.md](./templates/scripts/tts-providers/README.md)：TTS provider 三函数契约 + 内置 3 个 (mimo / minimax / openai) + ElevenLabs / edge-tts / Azure / Google / macOS say 的现成代码片段
 - [RECORDING.md](./references/RECORDING.md)：录屏与后期注意事项

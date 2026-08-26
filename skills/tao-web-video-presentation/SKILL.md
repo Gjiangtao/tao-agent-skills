@@ -1,6 +1,6 @@
 ---
 name: tao-web-video-presentation
-description: Use when turning an article or narration script into a click-driven 16:9 web presentation for screen-recorded videos, including planning, theme selection, chapter implementation, and optional narration synthesis.
+description: Use when turning an article or narration script into a click-driven 16:9 web presentation for screen-recorded videos, including planning, theme selection, chapter implementation, presenter notes, and optional narration synthesis.
 ---
 
 # Tao Web Video Presentation
@@ -401,12 +401,19 @@ PRESENTATION_TTS=openai npm run synthesize-audio
 
 ## Phase 4 —— 录屏 + 后期
 
-详见 [`references/RECORDING.md`](references/RECORDING.md)。两种路径：
+详见 [`references/RECORDING.md`](references/RECORDING.md)。录制前按 `S` 打开
+演讲者窗口，在演讲者窗口查看当前页、下一页、口播备注和计时；录屏软件只
+捕获干净的观众窗口。
+
+两种路径：
 
 | 场景 | 推荐路径 |
 |---|---|
 | Phase 3 已合成音频 | **Auto 模式一镜到底**：浏览器开 `localhost:5173/?auto=1` → 按 SPACE → 整片自动播完 → 停录 → 裁头尾即成片，**无需后期对音轨** |
 | Phase 3 跳过 | 默认 Manual 模式手动点击推进 → 后期任意剪辑工具配音 |
+
+演讲者窗口中的上一页 / 下一页操作会同步控制观众窗口。不要录制演讲者窗口，
+也不要把演讲者备注渲染进观众画面。
 
 > agent 在 Phase 3 / Checkpoint Audio 后**主动告诉用户**适合的录屏路径。
 

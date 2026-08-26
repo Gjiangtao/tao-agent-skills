@@ -2,7 +2,7 @@
   "name": "tao-web-video-presentation",
   "version": "0.1.0",
   "category": "Web Video / Presentation",
-  "description": "Turn scripts, articles, lessons, product demos, and talks into click-driven 16:9 web presentations that can be screen-recorded as cinematic videos. Ships a Vite + React + TypeScript scaffold, a (chapter, step) cursor model, hard collaboration checkpoints, and a theme-token architecture.",
+  "description": "Turn scripts, articles, lessons, product demos, and talks into click-driven 16:9 web presentations for screen recording. Adds a separate presenter window with notes and previews, plus a provider-agnostic TTS pipeline with Xiaomi Mimo as the downstream default.",
   "homepage": "https://github.com/Gjiangtao/tao-agent-skills/tree/main/skills/tao-web-video-presentation",
   "upstream": {
     "name": "web-video-presentation",
