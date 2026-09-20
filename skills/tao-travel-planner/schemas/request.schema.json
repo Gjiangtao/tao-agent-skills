@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tao-travel-planner.local/schemas/request-0.1.json",
+  "title": "Tao Travel Planner Request",
+  "type": "object",
+  "required": ["schema_version", "request_id", "captured_at", "trip", "constraints", "preferences", "open_questions", "assumptions", "source_files"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "trip": {
+      "type": "object",
+      "required": ["origin", "destinations", "start_date", "end_date", "days", "timezone", "transport_mode", "party", "return_requirement"],
+      "properties": {
+        "origin": {"type": ["string", "null"]},
+        "destinations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "start_date": {"type": ["string", "null"], "format": "date"},
+        "end_date": {"type": ["string", "null"], "format": "date"},
+        "days": {"type": "integer", "minimum": 1, "maximum": 60},
+        "timezone": {"type": "string", "minLength": 1},
+        "transport_mode": {"type": "string", "minLength": 1},
+        "party": {
+          "type": "object",
+          "required": ["size", "profiles"],
+          "properties": {
+            "size": {"type": "integer", "minimum": 1},
+            "profiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["type", "count"],
+                "properties": {
+                  "type": {"type": "string", "minLength": 1},
+                  "count": {"type": "integer", "minimum": 1},
+                  "constraints": {"type": "array", "items": {"type": "string", "minLength": 1}}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "return_requirement": {
+          "type": "object",
+          "required": ["traveler_scope", "destination", "latest_arrival_date"],
+          "properties": {
+            "traveler_scope": {"type": "string", "minLength": 1},
+            "destination": {"type": "string", "minLength": 1},
+            "latest_arrival_date": {"type": "string", "format": "date"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["must_go", "optional", "exclude", "booked_anchors"],
+      "properties": {
+        "must_go": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "optional": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "exclude": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "booked_anchors": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "budget_ceiling": {"type": ["number", "null"], "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "preferences": {"type": "object"},
+    "vehicle": {"type": ["object", "null"]},
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "impact", "blocking"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "question": {"type": "string", "minLength": 1},
+          "impact": {"type": "string", "minLength": 1},
+          "blocking": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "value", "reason", "risk"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "value": {},
+          "reason": {"type": "string", "minLength": 1},
+          "risk": {"enum": ["low", "medium", "high"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "source_files": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  },
+  "additionalProperties": false
+}

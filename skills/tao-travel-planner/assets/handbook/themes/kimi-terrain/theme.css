@@ -1,0 +1,112 @@
+html[data-theme="kimi-terrain"] {
+  color-scheme: dark;
+  --paper: #0d1319;
+  --paper-strong: #141c25;
+  --ink: #e8eef4;
+  --muted: #95a6b5;
+  --line: #293746;
+  --line-strong: #486077;
+  --accent: #ff8a3c;
+  --accent-soft: #3a2a1c;
+  --secondary: #6fd3ff;
+  --secondary-soft: #173242;
+  --verified: #4fc08a;
+  --estimated: #e8b34b;
+  --unverified: #8da0b2;
+  --conflicting: #ff6d8a;
+  --shadow: 0 0 0 1px rgba(120, 160, 200, .05), 0 12px 28px rgba(0, 0, 0, .42);
+  --display-font: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --body-font: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --number-font: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html[data-theme="kimi-terrain"] body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(111, 211, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 211, 255, .035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+html[data-theme="kimi-terrain"] .masthead {
+  border-bottom: 2px solid var(--line-strong);
+  background: rgba(13, 19, 25, .94);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+}
+
+html[data-theme="kimi-terrain"] .brand-seal,
+html[data-theme="kimi-terrain"] .views,
+html[data-theme="kimi-terrain"] .view-button,
+html[data-theme="kimi-terrain"] .theme-trigger,
+html[data-theme="kimi-terrain"] .theme-popover,
+html[data-theme="kimi-terrain"] .metric,
+html[data-theme="kimi-terrain"] .itinerary-panel,
+html[data-theme="kimi-terrain"] .map-panel,
+html[data-theme="kimi-terrain"] .day-filter,
+html[data-theme="kimi-terrain"] .map-control,
+html[data-theme="kimi-terrain"] .detail-tab,
+html[data-theme="kimi-terrain"] .details-panel,
+html[data-theme="kimi-terrain"] .page-day-tabs,
+html[data-theme="kimi-terrain"] .page-day-button,
+html[data-theme="kimi-terrain"] .daily-sheet,
+html[data-theme="kimi-terrain"] .daily-side,
+html[data-theme="kimi-terrain"] .trip-mode-head,
+html[data-theme="kimi-terrain"] .trip-now,
+html[data-theme="kimi-terrain"] .trip-panel,
+html[data-theme="kimi-terrain"] .trip-cell,
+html[data-theme="kimi-terrain"] .trip-shift {
+  border-radius: 2px;
+}
+
+html[data-theme="kimi-terrain"] .brand-seal,
+html[data-theme="kimi-terrain"] .view-button[aria-current="page"],
+html[data-theme="kimi-terrain"] .day-filter[aria-pressed="true"],
+html[data-theme="kimi-terrain"] .page-day-button[aria-pressed="true"],
+html[data-theme="kimi-terrain"] .primary-action {
+  color: #10161b;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+html[data-theme="kimi-terrain"] .metric strong,
+html[data-theme="kimi-terrain"] .day-number,
+html[data-theme="kimi-terrain"] .day-sheet-number,
+html[data-theme="kimi-terrain"] .trip-kicker {
+  color: var(--accent);
+  font-family: var(--number-font);
+}
+
+html[data-theme="kimi-terrain"] .day-card[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-theme="kimi-terrain"] .map-stage {
+  background-color: #101820;
+  background-image:
+    repeating-radial-gradient(ellipse at 30% 42%, transparent 0 62px, rgba(111, 211, 255, .08) 63px 64px, transparent 65px 86px),
+    repeating-radial-gradient(ellipse at 72% 62%, transparent 0 88px, rgba(255, 138, 60, .06) 89px 90px, transparent 91px 118px);
+}
+
+html[data-theme="kimi-terrain"] .map-grid {
+  opacity: .32;
+}
+
+html[data-theme="kimi-terrain"] .legend-mark,
+html[data-theme="kimi-terrain"] .timeline-dot,
+html[data-theme="kimi-terrain"] .status-dot {
+  border-radius: 1px;
+}
+
+html[data-theme="kimi-terrain"] .navigation-button,
+html[data-theme="kimi-terrain"] .food-nav {
+  color: #10161b;
+  background: var(--secondary);
+  border-color: var(--secondary);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+html[data-theme="kimi-terrain"] .ticket-panel::before,
+html[data-theme="kimi-terrain"] .ticket-panel::after {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}

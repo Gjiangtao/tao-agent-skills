@@ -1,0 +1,109 @@
+html[data-theme="proof-night"] {
+  color-scheme: dark;
+  --paper: #0b1116;
+  --paper-strong: #111a21;
+  --ink: #edf3f1;
+  --muted: #91a39f;
+  --line: #2d3b42;
+  --line-strong: #53676d;
+  --accent: #ffb12b;
+  --accent-soft: #403117;
+  --secondary: #6ad6bd;
+  --secondary-soft: #153a35;
+  --verified: #6ad6bd;
+  --estimated: #ffb12b;
+  --unverified: #91a39f;
+  --conflicting: #ff705e;
+  --shadow: 0 22px 60px rgba(0, 0, 0, .28);
+  --display-font: "Arial Narrow", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --number-font: "SFMono-Regular", "Roboto Mono", "Liberation Mono", monospace;
+}
+
+html[data-theme="proof-night"] body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(106, 214, 189, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 214, 189, .025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-theme="proof-night"] .app {
+  width: 100%;
+  max-width: 1600px;
+}
+
+html[data-theme="proof-night"] .masthead {
+  border-bottom: 2px solid var(--line-strong);
+  background: rgba(11, 17, 22, .94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+}
+
+html[data-theme="proof-night"] .brand-seal,
+html[data-theme="proof-night"] .views,
+html[data-theme="proof-night"] .view-button,
+html[data-theme="proof-night"] .theme-trigger,
+html[data-theme="proof-night"] .theme-popover,
+html[data-theme="proof-night"] .metric,
+html[data-theme="proof-night"] .itinerary-panel,
+html[data-theme="proof-night"] .map-panel,
+html[data-theme="proof-night"] .day-filter,
+html[data-theme="proof-night"] .map-control,
+html[data-theme="proof-night"] .detail-tab,
+html[data-theme="proof-night"] .details-panel,
+html[data-theme="proof-night"] .page-day-tabs,
+html[data-theme="proof-night"] .page-day-button,
+html[data-theme="proof-night"] .daily-sheet,
+html[data-theme="proof-night"] .daily-side,
+html[data-theme="proof-night"] .trip-mode-head,
+html[data-theme="proof-night"] .trip-now,
+html[data-theme="proof-night"] .trip-panel,
+html[data-theme="proof-night"] .trip-cell,
+html[data-theme="proof-night"] .trip-shift {
+  border-radius: 3px;
+}
+
+html[data-theme="proof-night"] .brand-seal,
+html[data-theme="proof-night"] .view-button[aria-current="page"],
+html[data-theme="proof-night"] .day-filter[aria-pressed="true"],
+html[data-theme="proof-night"] .page-day-button[aria-pressed="true"],
+html[data-theme="proof-night"] .map-control:hover,
+html[data-theme="proof-night"] .map-control:focus-visible,
+html[data-theme="proof-night"] .primary-action {
+  color: #171109;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+html[data-theme="proof-night"] .metric strong,
+html[data-theme="proof-night"] .day-number,
+html[data-theme="proof-night"] .day-sheet-number,
+html[data-theme="proof-night"] .trip-kicker {
+  color: var(--accent);
+  font-family: var(--number-font);
+}
+
+html[data-theme="proof-night"] .day-card[aria-pressed="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-theme="proof-night"] .ticket-panel::before,
+html[data-theme="proof-night"] .ticket-panel::after {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+html[data-theme="proof-night"] .map-stage {
+  background-color: #111a21;
+  background-image:
+    linear-gradient(135deg, transparent 0 64%, rgba(255, 177, 43, .035) 64% 100%),
+    repeating-radial-gradient(ellipse at 72% 38%, transparent 0 78px, rgba(106, 214, 189, .075) 79px 80px, transparent 81px 105px);
+}
+
+html[data-theme="proof-night"] .navigation-button,
+html[data-theme="proof-night"] .food-nav {
+  color: #171109;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--secondary);
+}

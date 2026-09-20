@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tao-travel-planner.local/schemas/plan-0.1.json",
+  "title": "Tao Travel Planner Plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "plan_version",
+    "generated_at",
+    "trip",
+    "constraints",
+    "capability_checks",
+    "entities",
+    "candidate_decisions",
+    "days",
+    "claims",
+    "evidence",
+    "lodging_areas",
+    "budget",
+    "backups",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "trip": {"$ref": "#/$defs/trip"},
+    "constraints": {"$ref": "#/$defs/constraints"},
+    "capability_checks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/capabilityCheck"}
+    },
+    "entities": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/entity"}
+    },
+    "candidate_decisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/candidateDecision"}
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/day"}
+    },
+    "claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "community_signals": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/communitySignal"}
+    },
+    "lodging_areas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/lodgingArea"}
+    },
+    "budget": {"$ref": "#/$defs/budget"},
+    "backups": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/backup"}
+    },
+    "packing_items": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "culture_notes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/note"}
+    },
+    "photography": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/photography"}
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "audit": {"$ref": "#/$defs/audit"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "trip": {
+      "type": "object",
+      "required": ["destinations", "days", "timezone", "intensity", "party"],
+      "properties": {
+        "origin": {"type": ["string", "null"]},
+        "destinations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "start_date": {"type": ["string", "null"], "format": "date"},
+        "days": {"type": "integer", "minimum": 1, "maximum": 60},
+        "timezone": {"type": "string", "minLength": 1},
+        "intensity": {"enum": ["light", "normal", "high"]},
+        "party": {
+          "type": "object",
+          "required": ["size", "profiles"],
+          "properties": {
+            "size": {"type": "integer", "minimum": 1},
+            "profiles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["must_go", "optional", "exclude", "booked_anchors"],
+      "properties": {
+        "must_go": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "optional": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "exclude": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "booked_anchors": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "budget_ceiling": {"type": ["number", "null"], "minimum": 0},
+        "preferences": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "capabilityCheck": {
+      "type": "object",
+      "required": ["capability", "provider", "status", "checked_at", "note"],
+      "properties": {
+        "capability": {"type": "string", "minLength": 1},
+        "provider": {"type": "string", "minLength": 1},
+        "status": {"enum": ["available", "degraded", "unavailable"]},
+        "checked_at": {"type": "string", "format": "date-time"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "name", "kind", "city", "zone", "priority"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["attraction", "restaurant", "experience", "lodging_area", "hotel", "hub", "other"]},
+        "city": {"type": "string", "minLength": 1},
+        "zone": {"type": "string", "minLength": 1},
+        "address": {"type": ["string", "null"]},
+        "latitude": {"type": ["number", "null"], "minimum": -90, "maximum": 90},
+        "longitude": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+        "priority": {"enum": ["must", "recommended", "optional", "excluded"]},
+        "duration_minutes": {"type": ["integer", "null"], "minimum": 0},
+        "outdoor": {"type": "boolean"},
+        "claim_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "food_profile": {"type": ["object", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "candidateDecision": {
+      "type": "object",
+      "required": ["entity_id", "disposition", "reasons"],
+      "properties": {
+        "entity_id": {"type": "string", "minLength": 1},
+        "disposition": {"enum": ["selected", "rejected", "reference_only"]},
+        "score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "reasons": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "alternative_entity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "day": {
+      "type": "object",
+      "required": ["day", "date", "zone_focus", "stops", "legs", "backup_ids"],
+      "properties": {
+        "day": {"type": "integer", "minimum": 1},
+        "date": {"type": ["string", "null"], "format": "date"},
+        "zone_focus": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "stops": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stop"}},
+        "legs": {"type": "array", "items": {"$ref": "#/$defs/leg"}},
+        "backup_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "food": {"$ref": "#/$defs/foodPlan"}
+      },
+      "additionalProperties": true
+    },
+    "stop": {
+      "type": "object",
+      "required": ["id", "name", "kind", "zone", "arrival_time", "departure_time", "duration_minutes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "entity_id": {"type": ["string", "null"]},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["attraction", "meal", "rest", "hotel", "hub", "experience", "other"]},
+        "zone": {"type": "string", "minLength": 1},
+        "arrival_time": {"type": "string", "format": "time"},
+        "departure_time": {"type": "string", "format": "time"},
+        "duration_minutes": {"type": "integer", "minimum": 0},
+        "backup_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "leg": {
+      "type": "object",
+      "required": ["from", "to", "mode", "minutes", "status", "evidence_ids"],
+      "properties": {
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "mode": {"type": "string", "minLength": 1},
+        "minutes": {"type": "integer", "minimum": 0},
+        "distance_km": {"type": ["number", "null"], "minimum": 0},
+        "cost": {"type": ["number", "null"], "minimum": 0},
+        "status": {"enum": ["verified", "estimated", "unverified"]},
+        "method": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "foodPlan": {
+      "type": "object",
+      "required": ["coverage", "summary", "meals"],
+      "properties": {
+        "coverage": {"enum": ["P0", "P1", "P2"]},
+        "summary": {"type": "string"},
+        "meals": {"type": "array", "items": {"$ref": "#/$defs/foodMeal"}}
+      },
+      "additionalProperties": true
+    },
+    "foodMeal": {
+      "type": "object",
+      "required": ["meal_type", "status", "strategy"],
+      "properties": {
+        "meal_type": {"type": "string", "minLength": 1},
+        "time": {"type": ["string", "null"]},
+        "zone": {"type": ["string", "null"]},
+        "status": {"enum": ["p0", "p1", "p2", "fallback"]},
+        "strategy": {"type": "string", "minLength": 1},
+        "note": {"type": ["string", "null"]},
+        "candidate_entity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "subject_id", "type", "value", "status", "evidence_ids"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "subject_id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["address", "coordinates", "opening_hours", "ticket_price", "reservation", "closure_status", "weather", "transport", "hotel_price", "rating", "safety", "other"]},
+        "value": {},
+        "status": {"enum": ["user_provided", "verified", "estimated", "conflicting", "unverified"]},
+        "as_of": {"type": ["string", "null"], "format": "date-time"},
+        "method": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id", "url", "title", "publisher", "source_type", "accessed_at", "supports"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "title": {"type": "string", "minLength": 1},
+        "publisher": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["official", "government", "operator", "official_weather", "weather_api", "map", "transit_operator", "platform", "community", "academic", "other"]},
+        "accessed_at": {"type": "string", "format": "date-time"},
+        "published_at": {"type": ["string", "null"], "format": "date-time"},
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim_id", "value_digest"],
+            "properties": {
+              "claim_id": {"type": "string", "minLength": 1},
+              "value_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "communitySignal": {
+      "type": "object",
+      "required": ["id", "entity_id", "platform", "theme", "summary", "checked_at", "source_urls"],
+      "properties": {
+        "id": {"type": "string"},
+        "entity_id": {"type": "string"},
+        "platform": {"type": "string"},
+        "theme": {"enum": ["queue", "crowding", "taste", "photography", "experience", "risk", "other"]},
+        "summary": {"type": "string"},
+        "checked_at": {"type": "string", "format": "date-time"},
+        "source_urls": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "format": "uri"}}
+      },
+      "additionalProperties": true
+    },
+    "lodgingArea": {
+      "type": "object",
+      "required": ["area", "why", "tradeoffs"],
+      "properties": {
+        "area": {"type": "string", "minLength": 1},
+        "why": {"type": "string", "minLength": 1},
+        "tradeoffs": {"type": "string", "minLength": 1},
+        "claim_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "budget": {
+      "type": "object",
+      "required": ["currency", "categories", "total"],
+      "properties": {
+        "currency": {"type": "string", "minLength": 3},
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "min", "max", "status"],
+            "properties": {
+              "name": {"type": "string"},
+              "min": {"type": "number", "minimum": 0},
+              "max": {"type": "number", "minimum": 0},
+              "status": {"enum": ["paid", "verified", "estimated", "unverified"]},
+              "claim_ids": {"type": "array", "items": {"type": "string"}}
+            },
+            "additionalProperties": true
+          }
+        },
+        "total": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": {
+            "min": {"type": "number", "minimum": 0},
+            "max": {"type": "number", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "exclusions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "backup": {
+      "type": "object",
+      "required": ["id", "trigger", "action", "replacement_entity_ids"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "trigger": {"enum": ["weather", "closure", "reservation", "delay", "fatigue", "other"]},
+        "action": {"type": "string", "minLength": 1},
+        "replacement_entity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "note": {
+      "type": "object",
+      "required": ["title", "summary", "claim_ids"],
+      "properties": {
+        "title": {"type": "string"},
+        "summary": {"type": "string"},
+        "claim_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "photography": {
+      "type": "object",
+      "required": ["entity_id", "timing", "viewpoint", "guidance"],
+      "properties": {
+        "entity_id": {"type": "string"},
+        "timing": {"type": "string"},
+        "viewpoint": {"type": "string"},
+        "guidance": {"type": "string"},
+        "community_signal_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["type", "location", "plan_id", "plan_version", "validated_against_plan"],
+      "properties": {
+        "type": {"enum": ["text", "html", "map", "image", "svg", "org", "png_cards", "other"]},
+        "location": {"type": "string"},
+        "plan_id": {"type": "string"},
+        "plan_version": {"type": "integer", "minimum": 1},
+        "validated_against_plan": {"type": "boolean"},
+        "provider": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "audit": {
+      "type": "object",
+      "required": ["assumptions", "unresolved", "return_plan"],
+      "properties": {
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "unresolved": {"type": "array", "items": {"type": "string"}},
+        "safety_notes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "revision_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "changed_at", "reason", "revalidated"],
+            "properties": {
+              "version": {"type": "integer", "minimum": 1},
+              "changed_at": {"type": "string", "format": "date-time"},
+              "reason": {"type": "string", "minLength": 1},
+              "revalidated": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "return_plan": {
+          "type": ["object", "null"],
+          "properties": {
+            "transport_kind": {"enum": ["rail", "domestic_flight", "international_flight", "coach", "self_drive", "other"]},
+            "departure_time": {"type": "string", "format": "time"},
+            "final_activity_end": {"type": "string", "format": "time"},
+            "final_leg_minutes": {"type": "integer", "minimum": 0},
+            "luggage_pickup_minutes": {"type": "integer", "minimum": 0},
+            "required_buffer_minutes": {"type": "integer", "minimum": 0},
+            "hub_stop_id": {"type": "string"}
+          },
+          "required": ["transport_kind", "departure_time", "final_activity_end", "final_leg_minutes", "luggage_pickup_minutes", "required_buffer_minutes", "hub_stop_id"],
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

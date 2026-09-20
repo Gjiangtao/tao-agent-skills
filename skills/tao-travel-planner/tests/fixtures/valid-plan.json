@@ -1,0 +1,178 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "fixture-one-day",
+  "plan_version": 1,
+  "generated_at": "2026-09-10T12:00:00+08:00",
+  "trip": {
+    "origin": "测试出发地",
+    "destinations": ["测试目的地"],
+    "start_date": "2026-09-20",
+    "days": 1,
+    "timezone": "Asia/Shanghai",
+    "intensity": "normal",
+    "party": {"size": 2, "profiles": ["adult"]}
+  },
+  "constraints": {
+    "must_go": ["attraction-museum"],
+    "optional": [],
+    "exclude": [],
+    "booked_anchors": ["attraction-museum"],
+    "budget_ceiling": 300,
+    "preferences": ["culture"]
+  },
+  "capability_checks": [
+    {
+      "capability": "web.official_source",
+      "provider": "fixture",
+      "status": "available",
+      "checked_at": "2026-09-10T11:00:00+08:00",
+      "note": "fixture probe succeeded"
+    },
+    {
+      "capability": "map.route",
+      "provider": "fixture-map",
+      "status": "available",
+      "checked_at": "2026-09-10T11:00:00+08:00",
+      "note": "fixture route probe succeeded"
+    }
+  ],
+  "entities": [
+    {
+      "id": "hub-station",
+      "name": "测试车站",
+      "kind": "hub",
+      "city": "测试目的地",
+      "zone": "交通区",
+      "latitude": 35.05,
+      "longitude": 105.05,
+      "priority": "recommended",
+      "duration_minutes": 0,
+      "outdoor": false,
+      "claim_ids": []
+    },
+    {
+      "id": "attraction-museum",
+      "name": "测试博物馆",
+      "kind": "attraction",
+      "city": "测试目的地",
+      "zone": "中心区",
+      "address": "测试路 1 号",
+      "latitude": 35.0,
+      "longitude": 105.0,
+      "priority": "must",
+      "duration_minutes": 120,
+      "outdoor": false,
+      "claim_ids": ["claim-open", "claim-ticket", "claim-reservation", "claim-closure"]
+    },
+    {
+      "id": "lodging-center",
+      "name": "中心住宿区",
+      "kind": "lodging_area",
+      "city": "测试目的地",
+      "zone": "中心区",
+      "latitude": 35.02,
+      "longitude": 105.02,
+      "priority": "recommended",
+      "duration_minutes": null,
+      "outdoor": false,
+      "claim_ids": []
+    }
+  ],
+  "candidate_decisions": [
+    {"entity_id": "hub-station", "disposition": "selected", "score": 80, "reasons": ["抵离枢纽"]},
+    {"entity_id": "attraction-museum", "disposition": "selected", "score": 95, "reasons": ["用户必去"]},
+    {"entity_id": "lodging-center", "disposition": "selected", "score": 85, "reasons": ["靠近主片区"]}
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-09-20",
+      "zone_focus": ["中心区"],
+      "stops": [
+        {"id": "stop-arrive", "entity_id": "hub-station", "name": "抵达车站", "kind": "hub", "zone": "交通区", "arrival_time": "09:00", "departure_time": "09:00", "duration_minutes": 0, "backup_ids": []},
+        {"id": "stop-museum", "entity_id": "attraction-museum", "name": "参观博物馆", "kind": "attraction", "zone": "中心区", "arrival_time": "09:30", "departure_time": "11:30", "duration_minutes": 120, "backup_ids": []},
+        {"id": "stop-lunch", "entity_id": null, "name": "中心区午餐", "kind": "meal", "zone": "中心区", "arrival_time": "12:00", "departure_time": "13:00", "duration_minutes": 60, "backup_ids": []},
+        {"id": "stop-return", "entity_id": "hub-station", "name": "返回车站", "kind": "hub", "zone": "交通区", "arrival_time": "17:00", "departure_time": "17:00", "duration_minutes": 0, "backup_ids": []}
+      ],
+      "legs": [
+        {"from": "stop-arrive", "to": "stop-museum", "mode": "transit", "minutes": 30, "distance_km": 8, "cost": 4, "status": "verified", "method": null, "evidence_ids": ["evidence-map"]},
+        {"from": "stop-museum", "to": "stop-lunch", "mode": "walk", "minutes": 15, "distance_km": 1, "cost": 0, "status": "verified", "method": null, "evidence_ids": ["evidence-map"]},
+        {"from": "stop-lunch", "to": "stop-return", "mode": "transit", "minutes": 30, "distance_km": 8, "cost": 4, "status": "verified", "method": null, "evidence_ids": ["evidence-map"]}
+      ],
+      "backup_ids": []
+    }
+  ],
+  "claims": [
+    {"id": "claim-open", "subject_id": "attraction-museum", "type": "opening_hours", "value": "09:00-17:00", "status": "verified", "as_of": "2026-09-10T10:00:00+08:00", "method": null, "evidence_ids": ["evidence-official"]},
+    {"id": "claim-ticket", "subject_id": "attraction-museum", "type": "ticket_price", "value": {"currency": "CNY", "adult": 100}, "status": "verified", "as_of": "2026-09-10T10:00:00+08:00", "method": null, "evidence_ids": ["evidence-official"]},
+    {"id": "claim-reservation", "subject_id": "attraction-museum", "type": "reservation", "value": {"required": true, "status": "booked"}, "status": "verified", "as_of": "2026-09-10T10:00:00+08:00", "method": null, "evidence_ids": ["evidence-official"]},
+    {"id": "claim-closure", "subject_id": "attraction-museum", "type": "closure_status", "value": {"closed": false}, "status": "verified", "as_of": "2026-09-10T10:00:00+08:00", "method": null, "evidence_ids": ["evidence-official"]}
+  ],
+  "evidence": [
+    {
+      "id": "evidence-official",
+      "url": "https://example.org/official-notice",
+      "title": "测试场馆官方公告",
+      "publisher": "测试场馆",
+      "source_type": "official",
+      "accessed_at": "2026-09-10T10:00:00+08:00",
+      "published_at": "2026-09-09T10:00:00+08:00",
+      "supports": [
+        {"claim_id": "claim-open", "value_digest": "sha256:22ab91e9a68f44888378bb0911c8034d0a3551d0a73c82b7da30d5c52cde176b"},
+        {"claim_id": "claim-ticket", "value_digest": "sha256:5721199761b29b501aa42c09272c591551f07b1a5d2e5cfa0d96fb49a84b90ce"},
+        {"claim_id": "claim-reservation", "value_digest": "sha256:3271d0cb2a994998d95413f191e0529f684374a7e742957739415f4afb7819ec"},
+        {"claim_id": "claim-closure", "value_digest": "sha256:ad2f4d6f8d6d6987521c59f7a7d0afb6e520fd7b3ec0d46b9d883096b1fc800f"}
+      ]
+    },
+    {
+      "id": "evidence-map",
+      "url": "https://example.org/map-route",
+      "title": "测试路线结果",
+      "publisher": "测试地图",
+      "source_type": "map",
+      "accessed_at": "2026-09-10T10:00:00+08:00",
+      "published_at": null,
+      "supports": []
+    }
+  ],
+  "community_signals": [],
+  "lodging_areas": [
+    {"area": "中心住宿区", "why": "靠近当天主片区", "tradeoffs": "到返程车站需要预留交通时间", "claim_ids": []}
+  ],
+  "budget": {
+    "currency": "CNY",
+    "categories": [
+      {"name": "lodging", "min": 0, "max": 0, "status": "paid", "claim_ids": []},
+      {"name": "food", "min": 50, "max": 80, "status": "estimated", "claim_ids": []},
+      {"name": "local_transport", "min": 30, "max": 50, "status": "estimated", "claim_ids": []},
+      {"name": "tickets", "min": 100, "max": 100, "status": "verified", "claim_ids": ["claim-ticket"]},
+      {"name": "intercity_transport", "min": 0, "max": 0, "status": "paid", "claim_ids": []},
+      {"name": "contingency", "min": 18, "max": 30, "status": "estimated", "claim_ids": []}
+    ],
+    "total": {"min": 198, "max": 260},
+    "exclusions": []
+  },
+  "backups": [],
+  "packing_items": ["按预报准备当日衣物"],
+  "culture_notes": [],
+  "photography": [],
+  "artifacts": [],
+  "audit": {
+    "assumptions": [],
+    "unresolved": [],
+    "safety_notes": [],
+    "revision_history": [
+      {"version": 1, "changed_at": "2026-09-10T12:00:00+08:00", "reason": "创建计划", "revalidated": true}
+    ],
+    "return_plan": {
+      "transport_kind": "rail",
+      "hub_stop_id": "stop-return",
+      "departure_time": "18:30",
+      "final_activity_end": "17:00",
+      "final_leg_minutes": 0,
+      "luggage_pickup_minutes": 0,
+      "required_buffer_minutes": 60
+    },
+    "quality_state": "draft"
+  }
+}

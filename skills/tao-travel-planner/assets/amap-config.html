@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>连接高德地图｜Tao Travel Planner</title>
+  <style>
+    :root {
+      --ink: #15324a;
+      --muted: #657681;
+      --paper: #f6f0e4;
+      --paper-deep: #e9ddc8;
+      --card: rgba(255, 253, 247, 0.88);
+      --accent: #d75b3f;
+      --accent-dark: #aa3d28;
+      --teal: #167c78;
+      --line: rgba(21, 50, 74, 0.16);
+      --danger: #a3342c;
+      --shadow: 0 26px 80px rgba(44, 43, 35, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(22, 124, 120, 0.13), transparent 30%),
+        radial-gradient(circle at 88% 76%, rgba(215, 91, 63, 0.14), transparent 27%),
+        repeating-linear-gradient(0deg, rgba(21, 50, 74, 0.025) 0, rgba(21, 50, 74, 0.025) 1px, transparent 1px, transparent 5px),
+        var(--paper);
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    .route {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.48;
+    }
+
+    .route::before {
+      content: "";
+      position: absolute;
+      width: 52vw;
+      height: 72vh;
+      top: -20vh;
+      right: -8vw;
+      border: 2px dashed rgba(22, 124, 120, 0.32);
+      border-radius: 48% 52% 42% 58%;
+      transform: rotate(21deg);
+    }
+
+    .route::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      right: 22vw;
+      top: 22vh;
+      border-radius: 50% 50% 50% 0;
+      background: var(--accent);
+      box-shadow: 0 0 0 7px rgba(215, 91, 63, 0.16);
+      transform: rotate(-45deg);
+    }
+
+    main {
+      width: min(100%, 760px);
+      position: relative;
+      animation: arrive 520ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 58px);
+      border: 1px solid rgba(255,255,255,0.74);
+      border-radius: 32px 8px 32px 8px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .stamp {
+      position: absolute;
+      right: 28px;
+      top: 24px;
+      width: 82px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(215, 91, 63, 0.55);
+      border-radius: 50%;
+      color: rgba(170, 61, 40, 0.78);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: center;
+      transform: rotate(9deg);
+    }
+
+    h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+
+    .lead {
+      max-width: 560px;
+      margin: 18px 0 34px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,0.72);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(22,124,120,0.11);
+    }
+
+    input {
+      min-width: 0;
+      padding: 16px 18px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 500 16px ui-monospace, "SFMono-Regular", monospace;
+    }
+
+    .peek {
+      border: 0;
+      padding: 0 17px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: 600 13px inherit;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .submit {
+      min-width: 150px;
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 14px 4px 14px 4px;
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 10px 28px rgba(215, 91, 63, 0.24);
+      cursor: pointer;
+      font: 700 15px inherit;
+      transition: transform 160ms ease, background 160ms ease, opacity 160ms ease;
+    }
+
+    .submit:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .submit:disabled { cursor: wait; opacity: 0.62; transform: none; }
+
+    .privacy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status.error { color: var(--danger); }
+    .status.working { color: var(--teal); }
+
+    .success {
+      display: none;
+      padding: 38px 0 12px;
+      text-align: center;
+    }
+
+    .success.visible { display: block; animation: arrive 360ms ease both; }
+    .success-mark {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      font-size: 30px;
+      box-shadow: 0 12px 30px rgba(22,124,120,0.24);
+    }
+
+    .success h2 {
+      margin: 0 0 10px;
+      font: 700 30px/1.2 "Songti SC", "STSong", serif;
+    }
+
+    .success p { margin: 0; color: var(--muted); line-height: 1.8; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .card { border-radius: 24px 6px 24px 6px; }
+      .stamp { display: none; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .submit { width: 100%; }
+      .eyebrow { margin-left: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="route" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">Tao Travel Planner · 本地配置</p>
+    <section class="card">
+      <div class="stamp" aria-hidden="true">路线<br>通行证</div>
+      <div id="formView">
+        <h1>连接高德地图</h1>
+        <p class="lead">粘贴已经创建好的“Web 服务”Key。我们会先执行一次最小路线请求，确认可用后再保存。</p>
+        <form id="configForm">
+          <label for="key">高德 Web 服务 Key</label>
+          <div class="input-wrap">
+            <input id="key" name="key" type="password" autocomplete="off" spellcheck="false" autofocus required aria-describedby="privacy status">
+            <button class="peek" id="peek" type="button" aria-label="显示 Key">显示</button>
+          </div>
+          <div class="actions">
+            <button class="submit" id="submit" type="submit">验证并保存</button>
+            <p class="privacy" id="privacy">网页仅提交到本机；本机只用它请求高德验证，不写入项目或 Git。</p>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="success" id="successView" aria-live="polite">
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h2>高德地图已连接</h2>
+        <p>Key 已通过真实路线请求。你可以关闭本页，返回 Codex 继续。</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const token = "{{CSRF_TOKEN}}";
+    const form = document.getElementById("configForm");
+    const keyInput = document.getElementById("key");
+    const submit = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const peek = document.getElementById("peek");
+
+    peek.addEventListener("click", () => {
+      const showing = keyInput.type === "text";
+      keyInput.type = showing ? "password" : "text";
+      peek.textContent = showing ? "显示" : "隐藏";
+      peek.setAttribute("aria-label", showing ? "显示 Key" : "隐藏 Key");
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.className = "status working";
+      status.textContent = "正在向高德发送最小路线请求…";
+      submit.disabled = true;
+      submit.textContent = "验证中…";
+      try {
+        const response = await fetch("/configure", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({token, key: keyInput.value})
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload.configured) {
+          throw new Error(payload.error?.message || "验证失败，请检查 Key 后重试");
+        }
+        keyInput.value = "";
+        document.getElementById("formView").hidden = true;
+        document.getElementById("successView").classList.add("visible");
+      } catch (error) {
+        status.className = "status error";
+        status.textContent = error.message || "验证失败，请重试";
+        submit.disabled = false;
+        submit.textContent = "验证并保存";
+        keyInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

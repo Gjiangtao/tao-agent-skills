@@ -1,0 +1,36 @@
+html[data-theme="kimi-ticket"] {
+  --paper: #e9ebee;
+  --paper-strong: #ffffff;
+  --ink: #14161a;
+  --muted: #565d66;
+  --line: #d8dbe0;
+  --line-strong: #b9bec6;
+  --accent: #2244dd;
+  --accent-soft: #e2e8fb;
+  --secondary: #0e8a5f;
+  --secondary-soft: #def0e8;
+  --verified: #0e8a5f;
+  --estimated: #b26a00;
+  --unverified: #5f6d7d;
+  --conflicting: #c22e62;
+  --shadow: 0 1px 2px rgba(20, 22, 26, .07), 0 8px 22px rgba(20, 22, 26, .08);
+  --display-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --body-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --number-font: "Helvetica Neue", "Arial", sans-serif;
+}
+
+html[data-theme="kimi-ticket"] body {
+  background: var(--paper);
+}
+
+html[data-theme="kimi-ticket"] .brand-seal,
+html[data-theme="kimi-ticket"] .map-control:hover,
+html[data-theme="kimi-ticket"] .map-control:focus-visible,
+html[data-theme="kimi-ticket"] .primary-action {
+  background: var(--ink);
+  color: var(--paper-strong);
+}
+
+html[data-theme="kimi-ticket"] .map-stage {
+  background: #f4f6f9;
+}

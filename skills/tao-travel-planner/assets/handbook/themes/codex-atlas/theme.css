@@ -1,0 +1,132 @@
+html[data-theme="codex-atlas"] {
+  color-scheme: light;
+  --paper: #edf1ef;
+  --paper-strong: #f9fbfa;
+  --ink: #142824;
+  --muted: #586d68;
+  --line: #becbc6;
+  --line-strong: #8da39b;
+  --accent: #0b6b5d;
+  --accent-soft: #d8ebe5;
+  --secondary: #b94835;
+  --secondary-soft: #f2ddd7;
+  --verified: #0b6b5d;
+  --estimated: #a5522e;
+  --unverified: #60726d;
+  --conflicting: #a33b32;
+  --shadow: 0 18px 48px rgba(38, 72, 64, .11);
+  --display-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --body-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --number-font: "SFMono-Regular", Menlo, Monaco, monospace;
+}
+
+html[data-theme="codex-atlas"] body {
+  background: var(--paper);
+}
+
+html[data-theme="codex-atlas"] .masthead {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: 0 8px 22px rgba(38, 72, 64, .08);
+}
+
+html[data-theme="codex-atlas"] .brand-seal {
+  border-radius: 50%;
+  color: #f4fffb;
+  background: var(--accent);
+}
+
+html[data-theme="codex-atlas"] .views,
+html[data-theme="codex-atlas"] .theme-trigger,
+html[data-theme="codex-atlas"] .theme-popover,
+html[data-theme="codex-atlas"] .metric,
+html[data-theme="codex-atlas"] .itinerary-panel,
+html[data-theme="codex-atlas"] .map-panel,
+html[data-theme="codex-atlas"] .details-panel,
+html[data-theme="codex-atlas"] .daily-sheet,
+html[data-theme="codex-atlas"] .daily-side,
+html[data-theme="codex-atlas"] .trip-mode-head,
+html[data-theme="codex-atlas"] .trip-now,
+html[data-theme="codex-atlas"] .trip-panel {
+  border-radius: 16px;
+}
+
+html[data-theme="codex-atlas"] .view-button,
+html[data-theme="codex-atlas"] .day-filter,
+html[data-theme="codex-atlas"] .map-control,
+html[data-theme="codex-atlas"] .page-day-button,
+html[data-theme="codex-atlas"] .trip-shift {
+  border-radius: 10px;
+}
+
+html[data-theme="codex-atlas"] .view-button[aria-current="page"],
+html[data-theme="codex-atlas"] .day-filter[aria-pressed="true"],
+html[data-theme="codex-atlas"] .page-day-button[aria-pressed="true"],
+html[data-theme="codex-atlas"] .primary-action {
+  color: #f4fffb;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+html[data-theme="codex-atlas"] .overview-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .65fr);
+}
+
+html[data-theme="codex-atlas"] .map-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+html[data-theme="codex-atlas"] .itinerary-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+html[data-theme="codex-atlas"] .day-card {
+  grid-template-columns: 50px minmax(0, 1fr);
+  min-height: 78px;
+  border-bottom-color: color-mix(in srgb, var(--line) 76%, transparent);
+}
+
+html[data-theme="codex-atlas"] .day-distance {
+  grid-column: 2;
+  grid-row: auto;
+  padding-left: 0;
+  border-left: 0;
+  text-align: left;
+}
+
+html[data-theme="codex-atlas"] .map-stage {
+  background-color: #e1e8e5;
+  background-image:
+    repeating-radial-gradient(ellipse at 78% 18%, transparent 0 48px, rgba(11, 107, 93, .095) 49px 50px, transparent 51px 67px),
+    repeating-radial-gradient(ellipse at 22% 76%, transparent 0 66px, rgba(185, 72, 53, .06) 67px 68px, transparent 69px 92px);
+}
+
+html[data-theme="codex-atlas"] .metric strong,
+html[data-theme="codex-atlas"] .day-number,
+html[data-theme="codex-atlas"] .day-sheet-number,
+html[data-theme="codex-atlas"] .trip-kicker {
+  color: var(--accent);
+}
+
+html[data-theme="codex-atlas"] .ticket-panel::before,
+html[data-theme="codex-atlas"] .ticket-panel::after {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  html[data-theme="codex-atlas"] .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  html[data-theme="codex-atlas"] .map-panel,
+  html[data-theme="codex-atlas"] .itinerary-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  html[data-theme="codex-atlas"] .itinerary-panel {
+    order: -1;
+  }
+}

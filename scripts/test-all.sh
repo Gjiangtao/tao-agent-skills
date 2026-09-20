@@ -10,4 +10,7 @@ for skill_dir in "$repo_root"/skills/*; do
     [[ -f "$test_file" ]] || continue
     bash "$test_file"
   done
+  if compgen -G "$skill_dir/tests/test_*.py" >/dev/null; then
+    python -m unittest discover -s "$skill_dir/tests" -p 'test_*.py'
+  fi
 done

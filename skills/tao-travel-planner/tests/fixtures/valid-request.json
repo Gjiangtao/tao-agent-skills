@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1",
+  "request_id": "fixture-request",
+  "captured_at": "2026-09-10T10:00:00+08:00",
+  "trip": {
+    "origin": "测试出发地",
+    "destinations": ["测试目的地"],
+    "start_date": "2026-09-20",
+    "end_date": "2026-09-21",
+    "days": 2,
+    "timezone": "Asia/Shanghai",
+    "transport_mode": "rail",
+    "party": {
+      "size": 2,
+      "profiles": [{"type": "adult", "count": 2, "constraints": []}]
+    },
+    "return_requirement": {
+      "traveler_scope": "全部同行人",
+      "destination": "测试出发地",
+      "latest_arrival_date": "2026-09-21"
+    }
+  },
+  "constraints": {
+    "must_go": ["测试博物馆"],
+    "optional": ["测试公园"],
+    "exclude": ["测试商场"],
+    "booked_anchors": [],
+    "budget_ceiling": 2000
+  },
+  "preferences": {"pace": "normal"},
+  "vehicle": null,
+  "open_questions": [],
+  "assumptions": [{"id": "assumption-arrival", "value": "上午抵达", "reason": "未提供车次", "risk": "low"}],
+  "source_files": ["user-message"]
+}

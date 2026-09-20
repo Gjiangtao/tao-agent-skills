@@ -1,0 +1,8 @@
+{
+  "id": "proof-night",
+  "label": "夜间导航",
+  "version": 1,
+  "status": "stable",
+  "layout_preset": "ticket",
+  "order": 50
+}

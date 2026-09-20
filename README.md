@@ -27,6 +27,25 @@ npx skills add Gjiangtao/tao-agent-skills \
 | --- | --- | --- |
 | [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复、迁移或增加可选周度复盘 | `0.7.0` |
 | [`tao-web-video-presentation`](skills/tao-web-video-presentation) | 把文章或口播稿制作成可录屏的 16:9 网页演示；提供独立演讲者窗口、口播备注、当前页与下一页预览，以及可插拔 TTS | `0.1.0` |
+| [`tao-travel-planner`](skills/tao-travel-planner) | 规划和核验城市、多地、自驾或公共交通旅行，生成有证据状态、交互地图、每日路线和 Trip Mode 的旅行手册 | `0.1.0` |
+
+## tao-travel-planner
+
+这个 Skill 面向需要真正执行的旅行规划，而不是只生成一段泛泛攻略：
+
+- 先收集硬约束、候选地点和空间关系，再编排少折返的每日路线；
+- 区分用户提供、官方核验、估算、社区信号、待核验和来源冲突；
+- 核心规划零配置可运行，地图、天气、酒店、票务和社区连接按需增强；
+- 从同一份结构化计划生成总览、每日路线和 Trip Mode；
+- 内置六套稳定主题、可交互空间关系图、地图 App 导航和静态部署包；
+- 可选生成媒体记录与拍摄辅助，但不改变旅行事实主链。
+
+安装：
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills \
+  --skill tao-travel-planner
+```
 
 ## tao-web-video-presentation
 
@@ -149,6 +168,7 @@ Skills 遵循通用的 Agent Skills 目录格式。
 tao-agent-skills/
 ├── skills/
 │   ├── goal-to-feishu-execution-system/
+│   ├── tao-travel-planner/
 │   └── tao-web-video-presentation/
 │       ├── SKILL.md
 │       ├── references/
@@ -179,6 +199,8 @@ tao-agent-skills/
 - 人工降级分类与状态机门禁。
 - Mimo provider 的无网络 dry-run；
 - 演讲者模型、通信协议、UI 接线和绝对路径脚手架烟测。
+- 旅行请求与计划 schema、证据状态、候选池和风险门禁；
+- 旅行手册六套主题、总览地图、每日路线、Trip Mode 和静态部署包。
 
 ## Versioning
 

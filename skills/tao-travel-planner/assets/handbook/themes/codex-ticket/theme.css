@@ -1,0 +1,143 @@
+html[data-theme="codex-ticket"] {
+  color-scheme: light;
+  --paper: #e7eaec;
+  --paper-strong: #fbfcfd;
+  --ink: #17253b;
+  --muted: #657287;
+  --line: #b8c4d0;
+  --line-strong: #8497aa;
+  --accent: #1f56c2;
+  --accent-soft: #dce6fb;
+  --secondary: #bd3440;
+  --secondary-soft: #f4dadd;
+  --verified: #1f56c2;
+  --estimated: #8d5a21;
+  --unverified: #657287;
+  --conflicting: #b52e3b;
+  --shadow: 7px 8px 0 rgba(23, 37, 59, .1);
+  --display-font: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --body-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --number-font: "SFMono-Regular", Menlo, Monaco, monospace;
+}
+
+html[data-theme="codex-ticket"] body {
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(23, 37, 59, .045) 1px, transparent 1px);
+  background-size: 100% 26px;
+}
+
+html[data-theme="codex-ticket"] .masthead {
+  border: 2px solid var(--ink);
+  padding: 8px 10px 10px;
+  background: var(--paper-strong);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="codex-ticket"] .brand-seal,
+html[data-theme="codex-ticket"] .views,
+html[data-theme="codex-ticket"] .view-button,
+html[data-theme="codex-ticket"] .theme-trigger,
+html[data-theme="codex-ticket"] .theme-popover,
+html[data-theme="codex-ticket"] .metric,
+html[data-theme="codex-ticket"] .itinerary-panel,
+html[data-theme="codex-ticket"] .map-panel,
+html[data-theme="codex-ticket"] .day-filter,
+html[data-theme="codex-ticket"] .map-control,
+html[data-theme="codex-ticket"] .detail-tab,
+html[data-theme="codex-ticket"] .details-panel,
+html[data-theme="codex-ticket"] .page-day-tabs,
+html[data-theme="codex-ticket"] .page-day-button,
+html[data-theme="codex-ticket"] .daily-sheet,
+html[data-theme="codex-ticket"] .daily-side,
+html[data-theme="codex-ticket"] .trip-mode-head,
+html[data-theme="codex-ticket"] .trip-now,
+html[data-theme="codex-ticket"] .trip-panel,
+html[data-theme="codex-ticket"] .trip-cell,
+html[data-theme="codex-ticket"] .trip-shift {
+  border-radius: 0;
+}
+
+html[data-theme="codex-ticket"] .brand-seal {
+  color: var(--paper-strong);
+  background: var(--accent);
+  transform: rotate(-3deg);
+}
+
+html[data-theme="codex-ticket"] .view-button[aria-current="page"],
+html[data-theme="codex-ticket"] .day-filter[aria-pressed="true"],
+html[data-theme="codex-ticket"] .page-day-button[aria-pressed="true"],
+html[data-theme="codex-ticket"] .primary-action {
+  color: var(--paper-strong);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+html[data-theme="codex-ticket"] .metric,
+html[data-theme="codex-ticket"] .itinerary-panel,
+html[data-theme="codex-ticket"] .map-panel,
+html[data-theme="codex-ticket"] .details-panel,
+html[data-theme="codex-ticket"] .daily-sheet,
+html[data-theme="codex-ticket"] .daily-side,
+html[data-theme="codex-ticket"] .trip-mode-head,
+html[data-theme="codex-ticket"] .trip-now,
+html[data-theme="codex-ticket"] .trip-panel {
+  border: 2px solid var(--ink);
+}
+
+html[data-theme="codex-ticket"] .metric strong,
+html[data-theme="codex-ticket"] .day-number,
+html[data-theme="codex-ticket"] .day-sheet-number,
+html[data-theme="codex-ticket"] .trip-kicker {
+  color: var(--accent);
+}
+
+html[data-theme="codex-ticket"] .summary-strip {
+  gap: 0;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+html[data-theme="codex-ticket"] .metric {
+  border-width: 0 1px 0 0;
+  box-shadow: none;
+}
+
+html[data-theme="codex-ticket"] .day-card[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent-soft) 66%, var(--paper-strong));
+  box-shadow: inset 5px 0 0 var(--secondary);
+}
+
+html[data-theme="codex-ticket"] .map-stage {
+  background-color: #dfe6ec;
+  background-image:
+    linear-gradient(rgba(23, 37, 59, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 37, 59, .05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html[data-theme="codex-ticket"] .timeline-track::before {
+  width: 0;
+  border-left: 1px dashed var(--line-strong);
+  background: transparent;
+}
+
+html[data-theme="codex-ticket"] .navigation-button,
+html[data-theme="codex-ticket"] .food-nav {
+  color: var(--paper-strong);
+  background: var(--accent);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--secondary);
+}
+
+html[data-theme="codex-ticket"] .ticket-panel::before,
+html[data-theme="codex-ticket"] .ticket-panel::after {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+@media (max-width: 620px) {
+  html[data-theme="codex-ticket"] .masthead {
+    margin: 0;
+    padding: 8px;
+  }
+}

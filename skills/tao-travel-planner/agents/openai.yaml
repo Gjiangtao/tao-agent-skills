@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tao Travel Planner"
+  short_description: "从需求调研到路线、预算、证据核验与旅行手册的完整规划"
+  default_prompt: "Use $tao-travel-planner to create a practical, evidence-backed travel plan for my trip."

@@ -1,0 +1,8 @@
+{
+  "id": "kimi-ticket",
+  "label": "票据时刻",
+  "version": 1,
+  "status": "default",
+  "layout_preset": "ticket",
+  "order": 10
+}

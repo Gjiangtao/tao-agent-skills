@@ -1,0 +1,113 @@
+html[data-theme="kimi-journal"] {
+  color-scheme: light;
+  --paper: #f3eddf;
+  --paper-strong: #fffaf0;
+  --ink: #2c2620;
+  --muted: #746957;
+  --line: #ddd2b8;
+  --line-strong: #bbae90;
+  --accent: #a83f2d;
+  --accent-soft: #f1d9ce;
+  --secondary: #2f6655;
+  --secondary-soft: #dce9df;
+  --verified: #2e6b45;
+  --estimated: #8b5c08;
+  --unverified: #6f675a;
+  --conflicting: #8a2f56;
+  --shadow: 0 1px 0 rgba(60, 48, 30, .06), 0 8px 22px rgba(80, 64, 36, .1);
+  --display-font: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --body-font: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --number-font: "Songti SC", "STSong", serif;
+}
+
+html[data-theme="kimi-journal"] body {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(102, 82, 48, .055) 27px 28px);
+}
+
+html[data-theme="kimi-journal"] .masthead {
+  border-bottom: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: 0 7px 18px rgba(80, 64, 36, .08);
+}
+
+html[data-theme="kimi-journal"] .brand-seal {
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--paper-strong);
+  box-shadow: none;
+}
+
+html[data-theme="kimi-journal"] .views,
+html[data-theme="kimi-journal"] .theme-trigger,
+html[data-theme="kimi-journal"] .theme-popover,
+html[data-theme="kimi-journal"] .metric,
+html[data-theme="kimi-journal"] .itinerary-panel,
+html[data-theme="kimi-journal"] .map-panel,
+html[data-theme="kimi-journal"] .details-panel,
+html[data-theme="kimi-journal"] .daily-sheet,
+html[data-theme="kimi-journal"] .daily-side,
+html[data-theme="kimi-journal"] .trip-mode-head,
+html[data-theme="kimi-journal"] .trip-now,
+html[data-theme="kimi-journal"] .trip-panel {
+  border-radius: 13px;
+}
+
+html[data-theme="kimi-journal"] .view-button,
+html[data-theme="kimi-journal"] .day-filter,
+html[data-theme="kimi-journal"] .map-control,
+html[data-theme="kimi-journal"] .page-day-button,
+html[data-theme="kimi-journal"] .trip-shift {
+  border-radius: 8px;
+}
+
+html[data-theme="kimi-journal"] .view-button[aria-current="page"],
+html[data-theme="kimi-journal"] .day-filter[aria-pressed="true"],
+html[data-theme="kimi-journal"] .page-day-button[aria-pressed="true"],
+html[data-theme="kimi-journal"] .primary-action {
+  color: var(--paper-strong);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+html[data-theme="kimi-journal"] .metric strong,
+html[data-theme="kimi-journal"] .day-number,
+html[data-theme="kimi-journal"] .day-sheet-number,
+html[data-theme="kimi-journal"] .trip-kicker {
+  color: var(--accent);
+}
+
+html[data-theme="kimi-journal"] .day-card {
+  border-left: 3px solid transparent;
+}
+
+html[data-theme="kimi-journal"] .day-card[aria-pressed="true"] {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 42%, var(--paper-strong));
+}
+
+html[data-theme="kimi-journal"] .map-stage {
+  background-color: #efe6cf;
+  background-image:
+    repeating-radial-gradient(ellipse at 28% 42%, transparent 0 54px, rgba(102, 82, 48, .08) 55px 56px, transparent 57px 76px),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(102, 82, 48, .04) 35px 36px);
+}
+
+html[data-theme="kimi-journal"] .timeline-track::before {
+  width: 0;
+  border-left: 1px dashed var(--line-strong);
+  background: transparent;
+}
+
+html[data-theme="kimi-journal"] .timeline-dot {
+  background: var(--paper-strong);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+html[data-theme="kimi-journal"] .ticket-panel::before,
+html[data-theme="kimi-journal"] .ticket-panel::after {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}

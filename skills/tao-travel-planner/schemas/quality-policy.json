@@ -1,0 +1,74 @@
+{
+  "policy_version": "0.1",
+  "critical_claim_types": [
+    "opening_hours",
+    "ticket_price",
+    "reservation",
+    "closure_status",
+    "weather",
+    "transport",
+    "safety"
+  ],
+  "non_estimable_claim_types": [
+    "opening_hours",
+    "reservation",
+    "closure_status",
+    "safety"
+  ],
+  "required_claims_per_scheduled_attraction": [
+    "opening_hours",
+    "ticket_price",
+    "reservation",
+    "closure_status"
+  ],
+  "allowed_source_types_by_claim": {
+    "opening_hours": ["official", "government", "operator"],
+    "ticket_price": ["official", "government", "operator"],
+    "reservation": ["official", "government", "operator"],
+    "closure_status": ["official", "government", "operator"],
+    "weather": ["official_weather", "weather_api", "government"],
+    "transport": ["map", "transit_operator", "operator", "government"],
+    "safety": ["government", "official", "operator"]
+  },
+  "max_evidence_age_days": {
+    "closure_status": 3,
+    "weather": 2,
+    "opening_hours": 14,
+    "reservation": 14,
+    "transport": 7,
+    "ticket_price": 30,
+    "hotel_price": 14,
+    "safety": 90,
+    "other": 30
+  },
+  "intensity_limits": {
+    "light": {"visit_minutes": 300, "travel_minutes": 90, "attraction_stops": 3},
+    "normal": {"visit_minutes": 420, "travel_minutes": 120, "attraction_stops": 5},
+    "high": {"visit_minutes": 540, "travel_minutes": 180, "attraction_stops": 7}
+  },
+  "self_drive_daily_minutes": {
+    "light": 420,
+    "normal": 480,
+    "high": 540
+  },
+  "maximum_single_drive_minutes": 180,
+  "minimum_return_buffer_minutes": {
+    "rail": 60,
+    "domestic_flight": 120,
+    "international_flight": 180,
+    "coach": 45,
+    "self_drive": 60,
+    "default": 90
+  },
+  "required_budget_categories": [
+    "lodging",
+    "food",
+    "local_transport",
+    "tickets",
+    "intercity_transport",
+    "contingency"
+  ],
+  "minimum_contingency_ratio": 0.1,
+  "passing_score": 80,
+  "scoring": {"error_penalty": 12, "warning_code_penalty": 3}
+}
