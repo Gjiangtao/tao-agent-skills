@@ -1,143 +1,87 @@
-# Tao Agent Skills
+<h1>
+  <picture>
+    <source media="(max-width: 620px)" srcset="assets/readme/cover-mobile.svg">
+    <img src="assets/readme/cover.svg" width="100%" alt="Tao Agent Skills 工作流作品集 · 最新收录旅行手册">
+  </picture>
+</h1>
 
-面向 AI Agent 的可安装工作流：从真实任务中提炼，经过行为测试，并按版本发布。
+## 选择作品
 
-这个仓库收录 Tao 在实际工作中持续使用和验证的 Agent Skills。它们不是提示词合集，而是带有触发条件、执行门禁、失败处理、验收标准和配套测试的可复用工作流。
+从一次旅行、一篇口播稿或一个长期目标开始。选择下面的作品，查看交付样例和安装命令。
 
-## Quick start
+<p>
+  <a href="#做旅行手册"><img src="assets/readme/entry-travel.svg" width="260" alt="旅行手册 v0.1.0，查看路线总览和随身手册"></a>
+  <a href="#做可录屏演示"><img src="assets/readme/entry-deck.svg" width="260" alt="可录屏演示 v0.1.0，查看观众和讲者双视角"></a>
+  <a href="#做飞书执行表"><img src="assets/readme/entry-feishu.svg" width="260" alt="飞书执行表 v0.7.0，查看任务提醒和验收样例"></a>
+</p>
 
-查看仓库中可安装的 Skills：
+### 做旅行手册
+
+青甘八日行程手册（住宿信息已脱敏）。在桌面上查看八天的路线，出发后在手机上打开 Trip Mode，查看当天的下一站和导航入口。
+
+<picture>
+  <source media="(max-width: 620px)" srcset="assets/readme/travel-mobile.webp">
+  <img src="assets/readme/travel-desktop.webp" width="100%" alt="桌面路线图与手机 Trip Mode 对照：八日路线中的第六天在敦煌，当天早上下一站是莫高窟。">
+</picture>
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills --skill tao-travel-planner
+```
+
+> 帮我规划从杭州出发的苏州两日公共交通行程，每天少走回头路。把需要预约或尚待核实的事项标出来，整理成手机上能看的旅行手册。
+
+核心规划无需地图 Key。手册从同一份计划生成总览、每日路线和 Trip Mode，并区分已核验的信息和估算。[首次使用与手册生成](skills/tao-travel-planner/references/getting-started.md)
+
+### 做可录屏演示
+
+《青甘八日》演示样片。观众看到封面时，讲者已经能预览下一页的敦煌莫高窟，并查看对应的口播稿。
+
+<picture>
+  <source media="(max-width: 620px)" srcset="assets/readme/deck-mobile.webp">
+  <img src="assets/readme/deck-desktop.webp" width="100%" alt="同一时刻的双窗口：观众看到《青甘八日》封面，讲者看到当前页、下一页、计时与口播稿。">
+</picture>
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills --skill tao-web-video-presentation
+```
+
+> 把下面这篇文章改成可录屏的网页演示。先给我口播稿和章节安排，录制时我想在另一个窗口看备注。
+
+演示时按 `S` 打开演讲者窗口，只录制观众窗口即可。需要配音时可选用 Mimo、MiniMax 或 OpenAI。[中文上手指南](skills/tao-web-video-presentation/README.zh-CN.md#快速上手)
+
+此 Skill 基于 `ConardLi/garden-skills` 的 `web-video-presentation` v1.2.2 独立维护。来源、基准提交和许可见[上游说明](skills/tao-web-video-presentation/UPSTREAM.md)。
+
+### 做飞书执行表
+
+提醒发出后，手机按钮能打开正确的打卡记录吗？在[提醒按钮验收样例](skills/goal-to-feishu-execution-system/tests/fixtures/manual-setup-guide.md)中，两项检查分别记录。
+
+| 检查项 | 样例中的结果 |
+| --- | --- |
+| 工作流按钮指向哪条记录 | 已读回跳转配置 |
+| 在手机上点击能否打开 | 待人工验收 |
+
+```bash
+npx skills add Gjiangtao/tao-agent-skills --skill goal-to-feishu-execution-system
+```
+
+> 帮我把三个月英语备考目标做成飞书执行表。先和我确认每周能投入多少时间，再一起定计划。
+
+操作飞书多维表格需要已登录的 `lark-cli` 和目标表的相应权限。写入后，Skill 会重新读取任务、视图和提醒配置，列出已验证的结果和仍需手动检查的项目。它也能检查或修复已有多维表格。[飞书工作流说明](skills/goal-to-feishu-execution-system/SKILL.md)
+
+## 其他安装方式
+
+上面的命令默认安装到当前项目。跨项目使用时，在所选命令末尾追加 `--global`。指定 Codex 时追加 `--agent codex`。
+
+查看仓库提供的全部 Skill：
 
 ```bash
 npx skills add Gjiangtao/tao-agent-skills --list
 ```
 
-安装指定 Skill：
+需要复现同一版本时，使用对应 tag 下的 Skill 路径。以飞书执行表 v0.7.0 为例：
 
 ```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill goal-to-feishu-execution-system
-```
-
-安装后，直接用自然语言描述任务即可。Agent 会在匹配触发条件时读取对应 Skill。
-
-## Available skills
-
-| Skill | 用途 | 当前版本 |
-| --- | --- | --- |
-| [`goal-to-feishu-execution-system`](skills/goal-to-feishu-execution-system) | 把长期目标或既有计划转化为经过读回验收的飞书多维表格执行系统；也用于检查、修复、迁移或增加可选周度复盘 | `0.7.0` |
-| [`tao-web-video-presentation`](skills/tao-web-video-presentation) | 把文章或口播稿制作成可录屏的 16:9 网页演示；提供独立演讲者窗口、口播备注、当前页与下一页预览，以及可插拔 TTS | `0.1.0` |
-| [`tao-travel-planner`](skills/tao-travel-planner) | 规划和核验城市、多地、自驾或公共交通旅行，生成有证据状态、交互地图、每日路线和 Trip Mode 的旅行手册 | `0.1.0` |
-
-## tao-travel-planner
-
-这个 Skill 面向需要真正执行的旅行规划，而不是只生成一段泛泛攻略：
-
-- 先收集硬约束、候选地点和空间关系，再编排少折返的每日路线；
-- 区分用户提供、官方核验、估算、社区信号、待核验和来源冲突；
-- 核心规划零配置可运行，地图、天气、酒店、票务和社区连接按需增强；
-- 从同一份结构化计划生成总览、每日路线和 Trip Mode；
-- 内置六套稳定主题、可交互空间关系图、地图 App 导航和静态部署包；
-- 可选生成媒体记录与拍摄辅助，但不改变旅行事实主链。
-
-安装：
-
-```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill tao-travel-planner
-```
-
-## tao-web-video-presentation
-
-这个 Skill 适合把文章、口播稿、教程或产品演示制作成点击驱动的网页视频舞台：
-
-- 使用固定 16:9 舞台和全局 step 游标组织画面；
-- 通过章节 checkpoint 逐步完成脚本、outline、主题和视觉开发；
-- 按 `S` 打开独立演讲者窗口，查看当前页、下一页、口播备注和计时；
-- 只录制干净的观众窗口；
-- 可选使用 Mimo、MiniMax 或 OpenAI 合成逐 step 口播音频。
-
-安装：
-
-```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill tao-web-video-presentation
-```
-
-它基于 `ConardLi/garden-skills` 的 `web-video-presentation` v1.2.2 开发，
-属于独立维护的下游版本，并非上游项目的官方续作。具体来源、基准提交和许可
-见 [`UPSTREAM.md`](skills/tao-web-video-presentation/UPSTREAM.md)。
-
-## goal-to-feishu-execution-system
-
-这个 Skill 适合以下任务：
-
-- 从一个长期目标开始，澄清约束并形成可执行计划；
-- 将计划建模为飞书多维表格、视图、Dashboard 和提醒；
-- 检查或修复已有 Base 的字段、关系、公式和动态视图；
-- 使用 `lark-cli` 创建或更新 workflow；
-- 给提醒增加打开精确记录的按钮；
-- 创建每周只读复盘任务，并在用户批准后调整未来任务；
-- 区分 CLI 自动完成项、权限阻断和必须由用户完成的现实环境验收。
-
-核心原则是 **读回闭环**：
-
-```text
-核验 → 确认 → 读现状 → 设计 → dry-run → 写入 → 读回 → 分类 → 交付
-```
-
-写入返回只能证明请求被接受；完成结论必须由同一目标的本次读回证据支持。
-
-### Usage examples
-
-```text
-用 goal-to-feishu-execution-system 帮我把三个月英语备考目标做成飞书执行系统。
-```
-
-```text
-检查这个飞书多维表格，修复 Dashboard、动态日期视图和提醒工作流。
-```
-
-```text
-提醒消息需要有一个按钮，点击后打开当天的打卡记录，由我手动编辑。
-```
-
-## Installation
-
-### Install to the current project
-
-默认安装到当前项目，适合项目复现和录屏演示：
-
-```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill goal-to-feishu-execution-system
-```
-
-### Install globally
-
-希望在多个项目中使用时，可以全局安装：
-
-```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill goal-to-feishu-execution-system \
-  --global
-```
-
-### Install for Codex
-
-```bash
-npx skills add Gjiangtao/tao-agent-skills \
-  --skill goal-to-feishu-execution-system \
-  --agent codex
-```
-
-### Install a pinned version
-
-正式录屏或需要复现相同行为时，安装固定 tag 下的 Skill 路径：
-
-```bash
-npx skills add \
-  https://github.com/Gjiangtao/tao-agent-skills/tree/goal-to-feishu-execution-system-v0.7.0/skills/goal-to-feishu-execution-system
+npx skills add https://github.com/Gjiangtao/tao-agent-skills/tree/goal-to-feishu-execution-system-v0.7.0/skills/goal-to-feishu-execution-system
 ```
 
 ## Compatibility

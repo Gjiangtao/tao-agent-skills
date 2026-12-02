@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-labelledby="title">
+  <title id="title">Tao Agent Skills · 最新收录旅行手册，青甘八日中的敦煌与莫高窟</title>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1200" height="404" rx="16" fill="#173933"/>
+<text x="56" y="57" font-size="21" fill="#bcd5b6" font-weight="650">Tao 的工作流作品集</text><text x="56" y="158" font-size="90" fill="#fff5de" font-family="Georgia,serif" letter-spacing="-3">Tao Agent</text><text x="56" y="246" font-size="92" fill="#fff5de" font-family="Georgia,serif" letter-spacing="-3">Skills</text><text x="56" y="306" font-size="24" fill="#f5eedb" >旅行手册、网页演示与飞书执行表</text><text x="56" y="365" font-size="21" fill="#fbbb88" font-weight="680">最新收录   /   旅行手册</text><g transform="translate(616 55) rotate(-2 245 145) scale(1.08)"><defs><clipPath id="sheet"><rect width="490" height="290" rx="9"/></clipPath></defs>
+<g clip-path="url(#sheet)">
+<rect width="490" height="290" fill="#efe8cf"/>
+<g fill="none" stroke="#d3c7a6" stroke-width="1.6"><path d="M 280 -35 C 205 33 430 87 326 155 S 245 235 315 298"/><path d="M 292 -35 C 217 33 443 87 338 155 S 258 235 329 298"/><path d="M 304 -35 C 229 33 456 87 350 155 S 271 235 343 298"/><path d="M 316 -35 C 241 33 469 87 362 155 S 284 235 357 298"/><path d="M 328 -35 C 253 33 482 87 374 155 S 297 235 371 298"/><path d="M 340 -35 C 265 33 495 87 386 155 S 310 235 385 298"/><path d="M 352 -35 C 277 33 508 87 398 155 S 323 235 399 298"/><path d="M 364 -35 C 289 33 521 87 410 155 S 336 235 413 298"/><path d="M 376 -35 C 301 33 534 87 422 155 S 349 235 427 298"/><path d="M 388 -35 C 313 33 547 87 434 155 S 362 235 441 298"/><path d="M 400 -35 C 325 33 560 87 446 155 S 375 235 455 298"/><path d="M 412 -35 C 337 33 573 87 458 155 S 388 235 469 298"/><path d="M 424 -35 C 349 33 586 87 470 155 S 401 235 483 298"/><path d="M 436 -35 C 361 33 599 87 482 155 S 414 235 497 298"/><path d="M 448 -35 C 373 33 612 87 494 155 S 427 235 511 298"/><path d="M 460 -35 C 385 33 625 87 506 155 S 440 235 525 298"/><path d="M 472 -35 C 397 33 638 87 518 155 S 453 235 539 298"/><path d="M 484 -35 C 409 33 651 87 530 155 S 466 235 553 298"/></g>
+<text x="22" y="34" font-size="23" fill="#203c38" font-weight="750">青甘八日</text>
+<path d="M 34 178 76 131 143 108 197 148 256 179 306 171 350 195" fill="none" stroke="#326d68" stroke-dasharray="5 5" stroke-width="4"/>
+<circle cx="143" cy="108" r="15" fill="#f7e9c8" stroke="#b84828" stroke-width="2"/><circle cx="143" cy="108" r="6" fill="#b84828"/>
+<text x="164" y="103" font-size="21" fill="#843a24" font-weight="700">D6 敦煌</text>
+<circle cx="256" cy="179" r="5" fill="#326d68"/>
+<text x="211" y="209" font-size="17" fill="#2b524c" >青海湖</text>
+<g transform="translate(275,48) rotate(4 98 112)">
+<rect x="5" y="7" width="185" height="212" rx="10" fill="#817d65" opacity=".24"/>
+<rect width="185" height="212" rx="10" fill="#fcf9ed" stroke="#294a44" stroke-width="2"/>
+<path d="M0 42h185" stroke="#a8b8a3"/>
+<text x="14" y="28" font-size="17" fill="#43675e" font-family="monospace" font-weight="700">TRIP MODE</text>
+<text x="14" y="76" font-size="19" fill="#51665d" >下一站</text>
+<text x="13" y="128" font-size="44" fill="#203b34" font-family="Georgia,serif">08:00</text>
+<text x="15" y="170" font-size="31" fill="#203b34" font-weight="700">莫高窟</text>
+<path d="M14 190h153" stroke="#b45c31" stroke-width="3"/></g></g></g>
+  </g>
+</svg>

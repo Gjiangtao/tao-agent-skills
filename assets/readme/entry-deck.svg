@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="176" viewBox="0 0 320 176" role="img" aria-labelledby="title">
+  <title id="title">可录屏演示 · 观众画面与讲者备注 · v0.1.0</title>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect x="1" y="1" width="318" height="174" rx="10" fill="#f7e6c9"/>
+<rect x="19" y="19" width="99" height="60" rx="4" fill="#563f32"/><rect x="26" y="26" width="85" height="45" fill="#fff2d7"/><path d="m31 64 27-23 20 13 14-14 13 17v10H31" fill="#c08857"/><rect x="126" y="35" width="68" height="45" rx="3" fill="#765741"/><path d="M134 45h25m-25 9h47m-47 9h36" stroke="#f6d7a4" stroke-width="3"/><text x="18" y="123" font-size="27" fill="#523822" font-weight="730">可录屏演示</text><text x="18" y="153" font-size="17" fill="#523822" >观众画面与讲者备注</text><text x="245" y="30" font-size="15" fill="#523822" font-family="monospace">v0.1.0</text><path d="M275 118h20m-8-8 8 8-8 8" fill="none" stroke="#523822" stroke-width="2"/>
+  </g>
+</svg>

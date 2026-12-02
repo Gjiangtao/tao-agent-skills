@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="176" viewBox="0 0 320 176" role="img" aria-labelledby="title">
+  <title id="title">旅行手册 · 八日路线与下一站 · v0.1.0</title>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect x="1" y="1" width="318" height="174" rx="10" fill="#e4eddf"/>
+<path d="m19 65 31-27 37 15 37-28 39 7" fill="none" stroke="#42806b" stroke-width="3"/><g fill="#28584a"><circle cx="19" cy="65" r="5"/><circle cx="87" cy="53" r="5"/><circle cx="163" cy="32" r="5"/></g><circle cx="124" cy="25" r="8" fill="#ba562e"/><text x="115" y="70" font-size="16" fill="#284c40" >敦煌</text><text x="18" y="123" font-size="27" fill="#234a3c" font-weight="730">旅行手册</text><text x="18" y="153" font-size="17" fill="#234a3c" >八日路线与下一站</text><text x="245" y="30" font-size="15" fill="#234a3c" font-family="monospace">v0.1.0</text><path d="M275 118h20m-8-8 8 8-8 8" fill="none" stroke="#234a3c" stroke-width="2"/>
+  </g>
+</svg>

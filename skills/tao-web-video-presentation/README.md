@@ -82,7 +82,7 @@ The checkpoints are part of the skill contract: the agent should not silently ru
 ## What It Ships
 
 ```text
-skills/web-video-presentation/
+skills/tao-web-video-presentation/
 ├── SKILL.md
 ├── README.md / README.zh-CN.md
 ├── references/
@@ -121,16 +121,16 @@ skills/web-video-presentation/
 
 Copy the skill into the directory your agent scans, then ask it to turn a script or article into a web-video presentation.
 
-To scaffold manually from inside a project:
+To scaffold manually, run this command from the root of the cloned tao-agent-skills repository:
 
 ```bash
-bash skills/web-video-presentation/scripts/scaffold.sh ./presentation --theme=paper-press
+bash skills/tao-web-video-presentation/scripts/scaffold.sh ./presentation --theme=paper-press
 ```
 
 List available themes:
 
 ```bash
-bash skills/web-video-presentation/scripts/scaffold.sh --list-themes
+bash skills/tao-web-video-presentation/scripts/scaffold.sh --list-themes
 ```
 
 The generated `presentation/` project is a normal Vite + React + TypeScript app. Run it like any other Vite project, then record the 16:9 stage with your screen recorder.

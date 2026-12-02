@@ -78,7 +78,7 @@ Phase 4    录屏与后期
 ## 内含内容
 
 ```text
-skills/web-video-presentation/
+skills/tao-web-video-presentation/
 ├── SKILL.md
 ├── README.md / README.zh-CN.md
 ├── references/
@@ -117,16 +117,16 @@ skills/web-video-presentation/
 
 把这个 Skill 复制到你的 Agent 会扫描的目录，然后让 Agent 把一篇文章或口播稿做成网页视频演示。
 
-如果要手动脚手架：
+如需手动创建演示项目，在克隆的 tao-agent-skills 仓库根目录运行：
 
 ```bash
-bash skills/web-video-presentation/scripts/scaffold.sh ./presentation --theme=paper-press
+bash skills/tao-web-video-presentation/scripts/scaffold.sh ./presentation --theme=paper-press
 ```
 
 查看可用主题：
 
 ```bash
-bash skills/web-video-presentation/scripts/scaffold.sh --list-themes
+bash skills/tao-web-video-presentation/scripts/scaffold.sh --list-themes
 ```
 
 生成的 `presentation/` 是普通 Vite + React + TypeScript 项目。启动后用录屏工具录制 16:9 舞台即可。
